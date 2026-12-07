@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miraduo — 做可以变现的内容 · 粉沙滩 × 银色未来感</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- ==================== MINIMAL FLOATING TOP BAR ==================== -->
+  <header class="top-chrome-bar" id="top-chrome-bar" data-bar-light="true">
+    <a href="#top" class="top-logo-link" aria-label="miraduo 首页">
+      <img src="./assets/official/wordmark-white.svg" alt="miraduo" class="logo-for-dark" style="filter:drop-shadow(0 2px 10px rgba(0,0,0,0.45));" />
+      <img src="./assets/official/wordmark-rose.svg" alt="miraduo" class="logo-for-light" />
+    </a>
+
+    <div class="top-right-cluster">
+      <div class="theme-toggle-pill chrome bw-1" role="group" aria-label="切换日潮浅色与夜潮深色">
+        <button class="t-btn is-active" data-set-theme="light">日潮浅</button>
+        <button class="t-btn" data-set-theme="dark">夜潮深</button>
+      </div>
+
+      <div class="glass-pill-control chrome bw-1">
+        <img id="top-pill-thumb" src="./assets/site-original/still-city-original.png" alt="" class="pill-thumb" />
+        <a href="./vi.html" class="pill-chip-btn hide-sm">品牌 VI</a>
+        <a href="#categories" class="pill-chip-btn hide-sm" id="top-pill-label">街头时尚大片</a>
+        <a href="#social-kit" class="pill-chip-btn hide-sm">社交套件</a>
+        <a href="#studio" class="pill-chip-btn hide-sm">工作台</a>
+        <button class="pill-chip-btn" data-open-login style="font-weight:600;">登录</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BAND 1: 100VH FULL-BLEED CINEMATIC HERO ==================== -->
+  <section class="hero-full" id="top">
+    <div class="hero-bg-layer" id="hero-bg-layer" style="background-image:url('./assets/shore-day.jpg');"></div>
+    <video id="hero-video" class="hero-video-layer" muted loop playsinline style="opacity:0;"></video>
+    <div class="hero-scrim"></div>
+    <canvas id="hero-ambient-canvas" aria-hidden="true"></canvas>
+
+    <div style="height:76px;"></div>
+
+    <div class="hero-center">
+      <div class="hero-eyebrow">做可以变现的内容</div>
+      <div class="hero-headline-row">
+        <h1 class="hero-h1" id="hero-h1">为视觉内容而焦虑？</h1>
+        <a href="#studio" class="hero-cta-pill chrome bw-1">
+          <span>立即进入</span>
+          <img src="./assets/official/wordmark-white.svg" alt="miraduo" />
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="hero-subline">miraduo：以变现为核心的 AI 内容智能体 · 粉沙滩 × 冷镜银 × 曜石黑</p>
+
+      <div class="hero-scene-pills" role="group" aria-label="切换首屏背景（背景可换，VI 体系恒定）">
+        <button class="scene-pill is-active" data-hero-scene="day">粉沙日潮</button>
+        <button class="scene-pill" data-hero-scene="night">夜潮水银</button>
+        <button class="scene-pill" data-hero-scene="cinema">原站街头视频</button>
+        <button class="scene-pill" data-hero-scene="hybrid">原站暮色视频</button>
+      </div>
+    </div>
+
+    <div class="hero-bottom-bar">
+      <a href="#creation-entry">向下了解 miraduo ↓</a>
+      <nav class="hero-anchors" aria-label="页面锚点">
+        <a href="#creation-entry">创作入口</a>
+        <a href="#signature">原版签名</a>
+        <a href="#studio">分镜工作台</a>
+        <a href="#categories">七大类目</a>
+        <a href="#social-kit">社交网络套件</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ==================== BAND 2: CREATION ENTRY (PINK SAND × 3D ROSE-CHROME SCULPTURES) ==================== -->
+  <section class="entry-band" id="creation-entry">
+    <div class="entry-header">
+      <div class="kicker" style="justify-content:center;">01 / CREATION ENTRY</div>
+      <h2 class="entry-h2" style="margin-top:14px;">从分镜到成片，<br />做可以变现的内容。</h2>
+      <p class="sec-desc" style="margin:14px auto 0;">
+        顶部极净留白聚焦决策，下方自然落入粉沙滩与三件 3D 玫瑰玻璃 × 液态镜银雕塑物件——每一件都直接通往真实工作流。
+      </p>
+      <div class="entry-actions">
+        <a href="#studio" class="btn btn-rose chrome bw-1">开始创作分镜</a>
+        <a href="#categories" class="btn btn-glass chrome bw-1">浏览商业作品库</a>
+      </div>
+    </div>
+
+    <div class="sand-horizon-stage">
+      <div class="sand-horizon-fade-top"></div>
+      <div class="wrap">
+        <div class="sculpt-trio">
+          <a href="#studio" class="sculpt-card chrome bw-2">
+            <div class="sculpt-thumb"><img src="./assets/site-original/still-city-original.png" alt="原网站时尚大片封面" /></div>
+            <div class="sculpt-title">编写分镜</div>
+            <div class="sculpt-sub">说一句话或粘贴爆款链接，直接生成可执行镜头脚本</div>
+            <span class="sculpt-tag">进入分镜工作台 →</span>
+          </a>
+
+          <button class="sculpt-card chrome bw-2" id="trio-watch-card">
+            <div class="sculpt-thumb"><img src="./assets/site-original/lipstick-reference-poster.jpg" alt="原网站美妆带货案例" /></div>
+            <div class="sculpt-title">审看样片</div>
+            <div class="sculpt-sub">保留 100% 原始电影色彩，悬浮液态玻璃条即时审片</div>
+            <span class="sculpt-tag">打开样片详情 →</span>
+          </button>
+
+          <button class="sculpt-card chrome bw-2" id="trio-export-card">
+            <div class="sculpt-thumb"><img src="./assets/site-original/work-01.png" alt="原网站精品剧成片" /></div>
+            <div class="sculpt-title">下载示例分镜</div>
+            <div class="sculpt-sub">一键导出结构化 JSON 清单，无缝衔接拍摄与后期团队</div>
+            <span class="sculpt-tag">立即下载 JSON ↓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAND 3: F29 PARTICLE SIGNATURE & LIQUID GLASS ARTISTIC M ==================== -->
+  <section class="section-pad" id="signature">
+    <div class="wrap">
+      <div class="kicker">02 / SIGNATURE &amp; LIQUID GLASS</div>
+      <h2 class="sec-h2">F29 液态粉银字标与 ColorOS 艺术 m 透镜</h2>
+      <p class="sec-desc">
+        左窗严格采用你的 F29 原图透明字标：移动指针感受 3D 转光，点击字标炸开银粉粒子再聚回原轮廓；右窗可自由拖动透明液态玻璃艺术 m，在不同底图上实时折射。
+      </p>
+
+      <div class="signature-grid">
+        <!-- Left: F29 Authentic Wordmark Particle Stage -->
+        <div class="sig-stage chrome bw-4">
+          <div class="sig-stage-bg s-dry" id="sig-stage-bg"></div>
+          <div class="sig-controls">
+            <span class="mini-seg" role="group" aria-label="切换粉沙材质">
+              <button class="is-active" data-sand-tex="dry">干沙日潮</button>
+              <button data-sand-tex="wet">湿沙潮线</button>
+              <button data-sand-tex="night">夜潮深色</button>
+            </span>
+            <button class="btn btn-glass btn-sm chrome bw-1" id="replay-particles-btn">聚合签名</button>
+          </div>
+
+          <div class="sig-wordmark-zone" id="sig-wordmark-zone" title="移动指针转光 · 点击触发银粉粒子">
+            <canvas id="sig-particles"></canvas>
+            <img src="./assets/official/wordmark-cyber-light.svg" alt="miraduo 粉银赛博棱角金属字标" class="sig-wordmark-img" id="sig-wordmark-img" />
+          </div>
+
+          <div style="position:relative;z-index:4;">
+            <span style="display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(18,14,24,0.56);backdrop-filter:blur(12px);font-size:12px;color:#FFFFFF;">
+              移动指针转面扫光 · 点击字标触发银粉粒子聚散（100% 沿用官方原版字标母版）
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Draggable Liquid Glass Artistic m Lens -->
+        <div class="lens-stage chrome bw-2" id="lens-stage">
+          <div class="sig-controls">
+            <span class="mini-seg" role="group" aria-label="切换透镜底图">
+              <button class="is-active" data-lens-photo="./assets/site-original/still-city-original.png">原站街头大片</button>
+              <button data-lens-photo="./assets/site-original/still-dusk-original.png">原站暮色大片</button>
+              <button data-lens-photo="./assets/site-original/work-02.png">原站精品剧照</button>
+            </span>
+          </div>
+
+          <div class="lens-droplet chrome bw-1" id="lens-droplet" style="left:50%;top:50%;">
+            <img src="./assets/official/m-chrome-light.webp" alt="miraduo 官方镜银艺术 m 液态透镜" />
+          </div>
+
+          <div style="position:relative;z-index:4;">
+            <span id="lens-coord" style="display:inline-block;padding:6px 14px;border-radius:999px;background:var(--glass-strong);backdrop-filter:blur(12px);font-family:var(--font-mono);font-size:11.5px;">
+              艺术 m 透镜 · 拖动或轻点画面定位
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAND 4: REAL INTERACTIVE STORYBOARD STUDIO ==================== -->
+  <section class="section-pad studio-band" id="studio">
+    <div class="wrap">
+      <div class="kicker">03 / LIVE CREATIVE WORKBENCH</div>
+      <h2 class="sec-h2">实机可操作：三步完成商业分镜与导出</h2>
+      <p class="sec-desc">
+        表单与脚本区保持稳定高对比实底，播放与画幅控件使用 Liquid Glass 液态镜银边框；现在就可以改写任意镜头、切换画幅并导出真实 JSON。
+      </p>
+
+      <div class="studio-frame chrome bw-2">
+        <!-- Left: Live Full-Color Preview + Liquid Glass Bar -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;">
+            <strong id="st-work-name" style="font-size:17px;">银潮边界 · 2026 早秋品牌大片</strong>
+            <span id="st-save-state" style="font-size:12px;color:var(--rose-action);font-weight:500;">本地实时同步</span>
+          </div>
+
+          <div class="studio-screen" id="studio-screen" style="aspect-ratio:3/4;max-width:370px;">
+            <img id="st-img" src="./assets/site-original/still-city-original.png" alt="分镜画面预览" />
+            <div class="studio-subtitle" id="st-sub"></div>
+            <div class="studio-glass-player chrome bw-1">
+              <button class="btn btn-rose btn-sm" id="st-play-btn" style="min-height:30px;padding:0 12px;font-size:12px;">播放样片</button>
+              <span id="st-tc" style="font-family:var(--font-mono);font-size:11.5px;">00:00 / 00:32</span>
+              <span style="font-size:11px;opacity:0.86;">原色</span>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:center;margin-top:16px;">
+            <div class="mini-seg" role="group" aria-label="输出画幅">
+              <button class="is-active" data-st-ratio="9:16">9:16 竖屏</button>
+              <button data-st-ratio="3:4">3:4 种草</button>
+              <button data-st-ratio="16:9">16:9 横屏</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3-Step Workflow + Editable Shots -->
+        <div>
+          <div class="step-tabs">
+            <button class="step-tab is-active" data-step-tab="0"><small>STEP 01</small><strong>选一段参考</strong></button>
+            <button class="step-tab" data-step-tab="1"><small>STEP 02</small><strong>换上自己素材</strong></button>
+            <button class="step-tab" data-step-tab="2"><small>STEP 03</small><strong>生成并审成片</strong></button>
+          </div>
+
+          <div class="shot-editor-list" id="shot-editor-list"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--rule);">
+            <button class="btn btn-rose btn-sm chrome bw-1" id="st-save-btn">保存草稿</button>
+            <button class="btn btn-glass btn-sm chrome bw-1" id="st-export-btn">导出分镜 JSON</button>
+            <button class="btn btn-glass btn-sm" id="st-add-shot">+ 新增镜头</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAND 5: SEVEN COMMERCIAL CATEGORIES (INTERACTIVE) ==================== -->
+  <section class="section-pad" id="categories">
+    <div class="wrap">
+      <div class="kicker">04 / SEVEN MONETIZATION CHAPTERS</div>
+      <h2 class="sec-h2">七大变现创作类目 · 所见即所得</h2>
+      <p class="sec-desc">
+        覆盖短视频带货、AI 精品剧、混制剧、品牌广告投放、自媒体、真人 IP 与虚拟人 IP。每条业务均可直接试玩交互并一键进入分镜工作台。
+      </p>
+
+      <!-- Interactive Highlight 1: 混制剧 Before/After Drag Compare Slider -->
+      <div class="feature-showcase">
+        <div class="compare-box chrome bw-2" id="compare-box">
+          <img src="./assets/site-original/floating-outfit-reference-poster.jpg" alt="原网站穿搭实拍素材" />
+          <div class="compare-after-wrap" id="compare-after-wrap">
+            <img src="./assets/site-original/floating-outfit-showcase-20261106-poster.jpg" alt="原网站悬浮穿搭成片" />
+          </div>
+          <span class="compare-tag" style="left:14px;">实拍原镜 · RAW</span>
+          <span class="compare-tag" style="right:14px;background:rgba(234,129,179,0.78);color:#210E18;">miraduo AI 混制成片</span>
+          <div class="compare-divider" id="compare-divider">
+            <div class="compare-handle">⇄</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kicker">FEATURED CHAPTER · 混制剧</div>
+          <h3 style="font-size:28px;font-weight:600;margin-top:10px;">拖动银色光条，对比实拍与 AI 混制成片</h3>
+          <p style="font-size:14.5px;color:var(--ink-sub);margin-top:10px;line-height:1.75;">
+            无需昂贵外景转场。在普通灰棚内完成人物实拍，miraduo 自动保留真实表演与光影逻辑，将环境、服装金属反光与粉沙滩暮色氛围无缝升级为院线大片。
+          </p>
+          <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;">
+            <button class="btn btn-rose btn-sm chrome bw-1" data-open-login>复刻此类混制镜头</button>
+            <button class="btn btn-glass btn-sm chrome bw-1" data-toggle-drawer="drawer-hybrid">查看创作步骤 +</button>
+          </div>
+          <div class="steps-drawer" id="drawer-hybrid">
+            <div><strong style="color:var(--ink);">01 准备实拍素材</strong><p style="margin-top:4px;">上传 5–15 秒纯色棚拍人物镜头，锁定服装与走位。</p></div>
+            <div><strong style="color:var(--ink);">02 选定光影场景</strong><p style="margin-top:4px;">指定「粉沙滩暮光 / 液态镜银」风格，自动匹配反光。</p></div>
+            <div><strong style="color:var(--ink);">03 审片与交付</strong><p style="margin-top:4px;">逐镜微调画幅与字幕安全区，一键导出高码率成片。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Highlight 2: 虚拟人 IP Scene Switcher -->
+      <div class="feature-showcase" style="margin-top:28px;">
+        <div>
+          <div class="kicker">FEATURED CHAPTER · 虚拟人 IP</div>
+          <h3 style="font-size:28px;font-weight:600;margin-top:10px;">同一位数字缪斯，一键切换商业片场</h3>
+          <p id="vip-desc" style="font-size:14.5px;color:var(--ink-sub);margin-top:10px;line-height:1.75;">
+            纯净柔光影棚 · 突出液态镜银配饰与玫瑰雾面质感，适合美妆/时尚首秀口播。
+          </p>
+          <div style="margin-top:20px;">
+            <span class="mini-seg" role="group" aria-label="切换虚拟人场景">
+              <button class="is-active" data-vip-scene="muse">玫瑰镜厅</button>
+              <button data-vip-scene="coast">银岸暮光</button>
+              <button data-vip-scene="dusk">暮色窗影</button>
+            </span>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;">
+            <a href="#studio" class="btn btn-rose btn-sm chrome bw-1">用该角色写口播分镜</a>
+            <button class="btn btn-glass btn-sm chrome bw-1" data-toggle-drawer="drawer-vip">查看创作步骤 +</button>
+          </div>
+          <div class="steps-drawer" id="drawer-vip">
+            <div><strong style="color:var(--ink);">01 选授权角色</strong><p style="margin-top:4px;">从虚拟人/真人授权库锁定专属形象，保证全片一致。</p></div>
+            <div><strong style="color:var(--ink);">02 输入带货脚本</strong><p style="margin-top:4px;">填入商品核心卖点，自动拆分口播节奏与特写镜头。</p></div>
+            <div><strong style="color:var(--ink);">03 多场景批量产出</strong><p style="margin-top:4px;">一键输出 9:16 抖音/小红书与 16:9 品牌投放双版本。</p></div>
+          </div>
+        </div>
+
+        <div style="border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:460px;margin:0 auto;width:100%;" class="chrome bw-2">
+          <img id="vip-img" src="./assets/site-original/still-city-original.png" alt="虚拟人 IP 场景预览" style="width:100%;height:100%;object-fit:cover;transition:opacity 0.3s;" />
+        </div>
+      </div>
+
+      <!-- Miu Miu 4-Column Commercial Portfolio Gallery -->
+      <div style="margin-top:56px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
+          <div>
+            <h3 style="font-size:24px;font-weight:600;">商业作品画廊（点击任意作品打开 Miu Miu 分栏详情）</h3>
+          </div>
+          <div class="cat-nav" style="margin-top:0;">
+            <button class="cat-pill is-active" data-cat-filter="全部">全部作品</button>
+            <button class="cat-pill" data-cat-filter="短视频带货">短视频带货</button>
+            <button class="cat-pill" data-cat-filter="AI 精品剧">AI 精品剧</button>
+            <button class="cat-pill" data-cat-filter="品牌广告投放">品牌广告投放</button>
+            <button class="cat-pill" data-cat-filter="虚拟人 IP">虚拟人 IP</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="works-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAND 6: INTERNET SOCIAL NETWORK KIT (AVATARS / CHAT / SOCIAL BANNERS) ==================== -->
+  <section class="section-pad" id="social-kit" style="border-top:1px solid var(--rule);">
+    <div class="wrap">
+      <div class="kicker">05 / SOCIAL NETWORK &amp; DIGITAL PRESENCE</div>
+      <h2 class="sec-h2">互联网社交网络应用全景：头像、对话框与主页背景</h2>
+      <p class="sec-desc">
+        为小红书、抖音、微信、X 与 AI 智能体对话而生的数字识别套件。所有头像、气泡、主页横幅与转发卡片均严格沿用你的 100% 原版 `miraduo` 字标与艺术 `m`——点击下方头像即可实时联动整套社交预览。
+      </p>
+
+      <!-- Row 1: Social Avatar Matrix + Interactive Chat Dialog -->
+      <div class="social-grid-top">
+        <!-- Left: 5 Official Social Avatars + Crop/Size Live Test -->
+        <div class="social-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h3 style="font-size:19px;font-weight:600;">官方社交头像矩阵（点击切换全局头像）</h3>
+              <p style="font-size:12.5px;color:var(--ink-sub);margin-top:3px;">验证圆形裁切与 32px 小图清晰度，全套保留原版字标与艺术 m</p>
+            </div>
+            <span class="mini-seg" role="group" aria-label="头像裁切形状">
+              <button class="is-active" data-av-shape="circle">圆形 · 社交</button>
+              <button data-av-shape="squircle">圆角 · App</button>
+            </span>
+          </div>
+
+          <div class="avatar-showcase-row" id="avatar-showcase-row">
+            <button class="avatar-option is-active" data-av-id="0">
+              <div class="av-frame" style="background-image:url('./assets/shore-day.jpg');">
+                <img src="./assets/official/m-chrome-light.webp" alt="日潮粉沙镜银 m" />
+              </div>
+              <span style="font-size:11.5px;font-weight:500;">日潮镜银</span>
+            </button>
+            <button class="avatar-option" data-av-id="1">
+              <div class="av-frame" style="background-image:url('./assets/shore-night.jpg');">
+                <img src="./assets/official/m-chrome-dark.webp" alt="夜潮湿沙镜银 m" />
+              </div>
+              <span style="font-size:11.5px;font-weight:500;">夜潮镜银</span>
+            </button>
+            <button class="avatar-option" data-av-id="2">
+              <div class="av-frame av-wide" style="background-image:url('./assets/f30-tide.jpg');">
+                <img src="./assets/official/wordmark-cyber-dark.svg" alt="潮线粉银赛博字标" />
+              </div>
+              <span style="font-size:11.5px;font-weight:500;">潮线字标</span>
+            </button>
+            <button class="avatar-option" data-av-id="3">
+              <div class="av-frame" style="background:linear-gradient(145deg,#F7B8D6,#EA81B3 58%,#B8447C);">
+                <img src="./assets/official/m-white.svg" alt="亮玫瑰白标 m" style="width:56%;" />
+              </div>
+              <span style="font-size:11.5px;font-weight:500;">亮玫极简</span>
+            </button>
+            <button class="avatar-option" data-av-id="4">
+              <div class="av-frame av-wide" style="background:linear-gradient(145deg,#FFFFFF,#EBECF1);">
+                <img src="./assets/official/wordmark-pink-silver.svg" alt="极净冷白银粉字标" style="width:78%;" />
+              </div>
+              <span style="font-size:11.5px;font-weight:500;">冷白银粉</span>
+            </button>
+          </div>
+
+          <!-- Real Size Legibility Strip (96px / 52px / 32px) -->
+          <div class="av-sizes-bar">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div id="av-sz-lg" class="av-frame" style="width:64px;height:64px;background-image:url('./assets/shore-day.jpg');">
+                <img src="./assets/official/m-chrome-light.webp" alt="" />
+              </div>
+              <div id="av-sz-md" class="av-frame" style="width:44px;height:44px;background-image:url('./assets/shore-day.jpg');">
+                <img src="./assets/official/m-chrome-light.webp" alt="" />
+              </div>
+              <div id="av-sz-sm" class="av-frame" style="width:28px;height:28px;background-image:url('./assets/shore-day.jpg');">
+                <img src="./assets/official/m-chrome-light.webp" alt="" />
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--ink-sub);">
+              <strong id="av-active-name" style="color:var(--ink);display:block;">日潮粉沙 · 抛光镜银 m</strong>
+              主页 64px / 列表 44px / 聊天 28px 实寸辨识对照
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive AI & Social Chat Dialog UI -->
+        <div class="social-card" style="padding:18px;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:0 6px;">
+            <div>
+              <h3 style="font-size:18px;font-weight:600;">社交与 AI 对话框实景（可点下方指令试聊）</h3>
+            </div>
+            <span class="mini-seg" role="group" aria-label="对话框背景">
+              <button class="is-active" data-chat-bg="day">日潮粉沙</button>
+              <button data-chat-bg="tide">F30 潮线</button>
+              <button data-chat-bg="night">夜潮深色</button>
+              <button data-chat-bg="clean">极净底</button>
+            </span>
+          </div>
+
+          <div class="chat-stage bg-day chrome bw-2" id="chat-stage">
+            <div class="chat-topbar">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div id="chat-header-av" class="msg-av" style="background-image:url('./assets/shore-day.jpg');">
+                  <img src="./assets/official/m-chrome-light.webp" alt="" />
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <img src="./assets/official/wordmark-pink-silver.svg" alt="miraduo" class="footer-wm-light" style="height:14px;width:auto;" />
+                    <img src="./assets/official/wordmark-pink-silver-dark.svg" alt="miraduo" class="footer-wm-dark" style="height:14px;width:auto;" />
+                    <span style="font-size:10.5px;padding:2px 7px;border-radius:999px;background:var(--select-bg);color:var(--select-ink);font-weight:600;">AI 智能体</span>
+                  </div>
+                  <div style="font-size:11px;color:var(--ink-sub);">在线 · 随时把灵感变成可商业变现成片</div>
+                </div>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">LIQUID DIALOG</span>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+              <div class="msg-row">
+                <div class="msg-av sync-chat-av" style="background-image:url('./assets/shore-day.jpg');">
+                  <img src="./assets/official/m-chrome-light.webp" alt="" />
+                </div>
+                <div class="bubble-ai chrome bw-1">
+                  你好！发我一段参考视频或商品图，我帮你拆出能直接变现的分镜与成片方案。
+                </div>
+              </div>
+              <div class="msg-row is-user">
+                <div class="bubble-user">我要一条小红书高定香氛带货短视频，粉沙滩 + 液态银高级感，3:4 画幅。</div>
+              </div>
+              <div class="msg-row">
+                <div class="msg-av sync-chat-av" style="background-image:url('./assets/shore-day.jpg');">
+                  <img src="./assets/official/m-chrome-light.webp" alt="" />
+                </div>
+                <div class="bubble-ai chrome bw-1" style="display:flex;flex-direction:column;gap:8px;">
+                  <span>已生成 3 镜带货脚本并匹配首帧氛围，点击下方可直接进工作台精调：</span>
+                  <div style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:var(--paper);border:1px solid var(--rule);">
+                    <img src="./assets/site-original/lipstick-reference-poster.jpg" alt="" style="width:44px;height:56px;object-fit:cover;border-radius:8px;" />
+                    <div style="font-size:12px;">
+                      <strong style="display:block;">玫瑰潮汐 · 3:4 带货成片</strong>
+                      <span style="color:var(--ink-sub);font-size:11px;">3 组镜头 · 预估完播率钩子已优化</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-input-bar">
+              <div class="quick-prompts">
+                <button class="quick-chip" data-quick-msg="帮我复刻一条爆款混制剧，换上液态银风衣">复刻爆款混制剧</button>
+                <button class="quick-chip" data-quick-msg="给这条片尾加上原版粉银 miraduo 签名">加粉银原版片尾</button>
+                <button class="quick-chip" data-quick-msg="同步输出 1200×630 微信与 X 分享封面">生成社交分享封面</button>
+              </div>
+              <form id="chat-demo-form" style="display:flex;gap:8px;">
+                <input id="chat-demo-input" class="field-input" style="min-height:38px;font-size:13px;border-radius:999px;padding:6px 14px;" placeholder="输入创作指令，预览对话气泡效果..." />
+                <button type="submit" class="btn btn-rose btn-sm" style="min-height:38px;padding:0 18px;white-space:nowrap;flex-shrink:0;">发送</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Social Network Profile Header Background & OG Share / Video Watermark -->
+      <div class="social-banners-grid">
+        <!-- Left: Xiaohongshu / Douyin / WeChat Moments Profile Banner Mockup -->
+        <div class="profile-mockup">
+          <div class="profile-cover cov-day" id="profile-cover">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="padding:4px 12px;border-radius:999px;background:rgba(16,12,22,0.45);backdrop-filter:blur(10px);color:#FFF;font-size:11.5px;">小红书 / 朋友圈 / X 主页顶部背景</span>
+              <span class="mini-seg" role="group" aria-label="切换主页背景">
+                <button class="is-active" data-cov-bg="day">日潮粉沙</button>
+                <button data-cov-bg="tide">F30 浪花</button>
+                <button data-cov-bg="night">夜潮水银</button>
+              </span>
+            </div>
+            <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo 粉银赛博字标" class="profile-cover-wm" />
+            <div style="height:10px;"></div>
+          </div>
+
+          <div class="profile-body">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
+              <div id="profile-av-overlap" class="profile-avatar-overlap" style="background-image:url('./assets/shore-day.jpg');">
+                <img src="./assets/official/m-chrome-light.webp" alt="miraduo 官方头像" />
+              </div>
+              <div style="display:flex;gap:8px;padding-bottom:6px;">
+                <span class="btn btn-rose btn-sm" style="min-height:32px;pointer-events:none;">关注 miraduo</span>
+                <span class="btn btn-glass btn-sm" style="min-height:32px;pointer-events:none;">私信合作</span>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="./assets/official/wordmark-pink-silver.svg" alt="miraduo" class="footer-wm-light" style="height:19px;width:auto;" />
+                <img src="./assets/official/wordmark-pink-silver-dark.svg" alt="miraduo" class="footer-wm-dark" style="height:19px;width:auto;" />
+                <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:var(--select-bg);color:var(--select-ink);font-weight:600;">官方账号</span>
+              </div>
+              <p style="font-size:13px;color:var(--ink-sub);margin-top:6px;">以变现为核心的 AI 内容智能体 · 做可以变现的内容。短视频带货 / AI 精品剧 / 品牌大片。</p>
+            </div>
+
+            <div class="profile-mini-feed">
+              <img src="./assets/site-original/still-city-original.png" alt="原网站作品 1" />
+              <img src="./assets/site-original/lipstick-reference-poster.jpg" alt="原网站作品 2" />
+              <img src="./assets/site-original/work-02.png" alt="原网站作品 3" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 1200x630 Social Share OG Card + Video Watermark / Safe Zone -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="social-card" style="padding:20px;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-size:17px;font-weight:600;">微信 / X 链接转发卡片（1200 × 630）</h3>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">OG SHARE CARD</span>
+            </div>
+            <div class="og-share-preview chrome bw-2">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <img src="./assets/official/wordmark-pink-silver-dark.svg" alt="miraduo" style="height:18px;width:auto;" />
+                <span style="font-family:var(--font-mono);font-size:10.5px;opacity:0.85;">AI CONTENT AGENT</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;">
+                <div>
+                  <div style="font-size:24px;font-weight:600;line-height:1.2;">做可以变现的内容。</div>
+                  <div style="font-size:12px;opacity:0.84;margin-top:4px;">粉沙滩 × 银色未来感 · 从分镜到商业成片</div>
+                </div>
+                <img src="./assets/official/m-chrome-dark.webp" alt="镜银艺术 m" style="height:50px;width:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.45));" />
+              </div>
+            </div>
+          </div>
+
+          <div class="social-card" style="padding:20px;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-size:17px;font-weight:600;">短视频角落水印 &amp; 3D 粉银图标语言</h3>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">SAFE ZONE</span>
+            </div>
+            <div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;">
+              <img src="./assets/site-original/work-03.png" alt="原网站视频水印实景演示" style="width:100%;height:100%;object-fit:cover;" />
+              <div style="position:absolute;top:12px;right:14px;padding:5px 11px;border-radius:999px;background:rgba(16,12,22,0.52);backdrop-filter:blur(10px);display:flex;align-items:center;gap:6px;">
+                <img src="./assets/official/wordmark-white.svg" alt="miraduo 水印" style="height:11px;width:auto;" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAND 7: MIU MIU GIANT OFFICIAL WORDMARK FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img src="./assets/official/wordmark-pink-silver.svg" alt="miraduo" class="footer-wm-light" style="height:24px;width:auto;" />
+          <img src="./assets/official/wordmark-pink-silver-dark.svg" alt="miraduo" class="footer-wm-dark" style="height:24px;width:auto;" />
+          <p style="font-size:13.5px;color:var(--ink-sub);margin-top:14px;max-width:300px;line-height:1.7;">
+            以变现为核心的 AI 内容智能体。做可以变现的内容。
+          </p>
+        </div>
+        <div>
+          <h4>产品与创作</h4>
+          <ul>
+            <li><a href="#creation-entry">创作入口</a></li>
+            <li><a href="#studio">分镜工作台</a></li>
+            <li><a href="#categories">商业作品库</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>社交与品牌</h4>
+          <ul>
+            <li><a href="#signature">官方原版字标与艺术 m</a></li>
+            <li><a href="#social-kit">头像、对话框与社交背景</a></li>
+            <li><a href="#top">切换日潮 / 夜潮外观</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>商业合作</h4>
+          <ul>
+            <li><button data-open-login style="color:inherit;font-size:inherit;">登录创作工作台</button></li>
+            <li>品牌广告 · 短剧 · IP 矩阵</li>
+            <li>© 2026 miraduo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="giant-f29-footer" aria-hidden="true">
+        <img src="./assets/official/wordmark-cyber-light.svg" alt="miraduo 粉银赛博展示字标" class="giant-f29-img footer-wm-light" />
+        <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo 夜潮粉银赛博展示字标" class="giant-f29-img footer-wm-dark" />
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIQUID GLASS LOGIN MODAL ==================== -->
+  <div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-label="登录 miraduo 工作台">
+    <div class="login-modal-card chrome bw-2">
+      <button class="modal-close-x" data-close-modal aria-label="关闭">×</button>
+      <div class="login-modal-visual">
+        <img src="./assets/official/wordmark-white.svg" alt="miraduo" style="height:20px;width:auto;align-self:flex-start;" />
+        <div class="login-glass-m-box chrome bw-2">
+          <img src="./assets/official/m-chrome-light.webp" alt="miraduo 官方艺术 m" />
+        </div>
+        <div style="color:#FFFFFF;text-shadow:0 2px 16px rgba(0,0,0,0.45);">
+          <div style="font-size:22px;font-weight:600;">做可以变现的内容。</div>
+          <div style="font-size:12.5px;opacity:0.88;margin-top:4px;">粉沙滩 × 银色未来感 · AI 内容工作台</div>
+        </div>
+      </div>
+
+      <form class="login-modal-form" id="login-form">
+        <div class="kicker">SIGN IN</div>
+        <h3 style="font-size:26px;font-weight:600;">登录创作工作台</h3>
+        <p style="font-size:13.5px;color:var(--ink-sub);">输入区采用纯净高对比实底，登录后直达分镜编辑器。</p>
+        <div>
+          <label style="display:block;font-size:12.5px;color:var(--ink-sub);margin-bottom:6px;">工作邮箱</label>
+          <input class="field-input" type="email" value="lipa@miraduo.ai" required />
+        </div>
+        <div>
+          <label style="display:block;font-size:12.5px;color:var(--ink-sub);margin-bottom:6px;">访问密码</label>
+          <input class="field-input" type="password" value="miraduo2026" required />
+        </div>
+        <button type="submit" class="btn btn-rose" style="width:100%;margin-top:8px;border:1.5px solid rgba(255,255,255,0.75);">进入 miraduo 工作台</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MIU MIU SPLIT WORK DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-label="作品详情">
+    <div class="detail-modal-card chrome bw-2">
+      <button class="modal-close-x" data-close-modal aria-label="关闭">×</button>
+      <div style="background:#121016;min-height:420px;">
+        <img id="dm-img" src="./assets/site-original/still-city-original.png" alt="作品预览" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div style="padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+        <div>
+          <div class="kicker" id="dm-cat">品牌广告投放</div>
+          <h3 id="dm-title" style="font-size:28px;font-weight:600;margin-top:10px;">作品标题</h3>
+          <p id="dm-desc" style="font-size:14px;color:var(--ink-sub);margin-top:12px;line-height:1.75;"></p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:13.5px;">
+            <div><span style="display:block;font-size:11.5px;color:var(--ink-muted);">成片画幅</span><strong id="dm-ratio">9:16</strong></div>
+            <div><span style="display:block;font-size:11.5px;color:var(--ink-muted);">变现目标</span><strong id="dm-goal">品牌曝光</strong></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-rose chrome bw-1" id="dm-to-studio" style="flex:1;">载入分镜工作台复刻</button>
+          <button class="btn btn-glass" data-close-modal>关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./cyber-logo-3d.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

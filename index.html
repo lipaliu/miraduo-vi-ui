@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miraduo — 以变现为核心的 AI 内容智能体</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Saira:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./editorial.css?v=26" />
+</head>
+<body>
+
+  <!-- ==================== HEADER（Apple 灵动岛 × OPPO ColorOS 流体云居中悬浮胶囊） ==================== -->
+  <header class="hd" id="hd">
+    <div class="fluid-island silver-edge" style="--ebw:1.8px;">
+      <a href="#top" class="hd-logo" aria-label="miraduo 首页">
+        <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" />
+      </a>
+
+      <span class="island-sep" aria-hidden="true"></span>
+
+      <!-- OPPO ColorOS 流体云实时感知胶囊：微缩画面圆窗 + 三轨律动光波 + 随场景/滚动流转状态 -->
+      <button type="button" class="fluid-cloud-capsule" id="fluid-cloud" title="点击切换实时片场预览">
+        <span class="cloud-orb">
+          <img id="island-thumb" src="./assets/site-original/still-city-original.png" alt="" />
+        </span>
+        <span class="cloud-wave" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="cloud-status" id="island-status">实拍片场 · 01</span>
+      </button>
+
+      <nav class="hd-nav" id="hd-nav" aria-label="主导航">
+        <span class="nav-glider" id="nav-glider" aria-hidden="true"></span>
+        <a href="#about" data-sec="about">About</a>
+        <a href="#services" data-sec="services">Services</a>
+        <a href="#works" data-sec="works">Works</a>
+        <a href="#identity" data-sec="identity">Identity</a>
+        <a href="./vi.html">VI</a>
+      </nav>
+
+      <!-- 同心全圆胶囊嵌套的冰钻渐变蓝「立即生成」按钮 -->
+      <a href="./index-v4.html#studio" class="btn-ice-diamond btn-island-cta silver-edge" style="--ebw:1.6px;">
+        <i class="star-spark">✦</i>
+        <span>立即生成</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO（原站真人视频 · 唯一冰钻渐变蓝主 CTA · 右下暗枪铬卡配玫瑰粉徽章） ==================== -->
+  <section class="hero" id="top">
+    <div class="hero-media" id="hero-media">
+      <video data-scene="0" autoplay muted loop playsinline preload="auto" src="./assets/site-original/film-03-original.mp4"></video>
+      <video data-scene="1" class="is-off" muted loop playsinline preload="none" src="./assets/site-original/film-04-original.mp4"></video>
+      <video data-scene="2" class="is-off" muted loop playsinline preload="none" poster="./assets/site-original/still-city-original.png" src="./assets/site-original/film-city-original.mp4"></video>
+      <video data-scene="3" class="is-off" muted loop playsinline preload="none" poster="./assets/site-original/still-dusk-original.png" src="./assets/site-original/film-dusk-original.mp4"></video>
+      <video data-scene="4" class="is-off" muted loop playsinline preload="none" src="./assets/site-original/film-05-original.mp4"></video>
+    </div>
+    <div class="hero-scrim"></div>
+
+    <div class="hero-in">
+      <div class="wrap">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="mercury-eyebrow"><i></i>miraduo · AI Content Agent</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h1 class="hero-h1" id="hero-h1"><span class="h1-silver">为视觉内容</span><span class="h1-pink">而焦虑？</span></h1>
+          <p class="hero-tag">Make content that <em>pays</em></p>
+          <div class="hero-cta">
+            <a href="./index-v4.html#studio" class="btn-cyber-pink silver-edge" style="--ebw:2.2px;">
+              <i class="star-spark">✦</i>
+              <span>从分镜开始</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#works" class="btn-mercury silver-edge" style="--ebw:2px;">查看作品 ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-bg-ctrl">
+          <aside class="hero-bento-card silver-edge" style="--ebw:2.2px;">
+            <div class="hero-bento-top">
+              <div class="k">Monetize · Heavy Chrome</div>
+              <span class="rose-mini-pill">LIVE ROI</span>
+            </div>
+            <div class="n">07</div>
+            <div class="d">大变现业务，分镜到成片全链路交付</div>
+            <div class="line"><span id="hero-progress"></span></div>
+          </aside>
+          <div class="hero-bg-label"><b id="hero-bg-no">01 / 05</b><span id="hero-bg-name">FILM 03</span></div>
+          <div class="hero-bars" id="hero-bars" role="group" aria-label="切换首屏视频（背景可换，VI 恒定）">
+            <button class="is-active" data-go="0" aria-label="视频 1"></button>
+            <button data-go="1" aria-label="视频 2"></button>
+            <button data-go="2" aria-label="视频 3"></button>
+            <button data-go="3" aria-label="视频 4"></button>
+            <button data-go="4" aria-label="视频 5"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 01 ABOUT（重银装甲 × 2×2 玫瑰粉大卡 × 唯一冰钻渐变蓝生成键） ==================== -->
+  <section class="sec-heavy-silver" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="mercury-eyebrow"><i></i>About miraduo</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Who we <em>are</em></h2>
+        </div>
+        <p class="sec-desc rv">面向创作者、内容团队与品牌方。不做好看但赚不到钱的内容，每一个镜头都围绕停留、点击与转化设计。</p>
+      </div>
+
+      <div class="bento-4">
+        <article class="bento-card span-2x2 sand-pink-surface silver-edge rv" style="--ebw:2.4px;">
+          <div>
+            <div class="bc-kicker">Core Positioning</div>
+            <h3 class="bc-h3" style="font-size:clamp(30px,3vw,44px);margin-top:18px;">以变现为核心的<br />AI 内容智能体。</h3>
+            <p class="bc-p" style="max-width:460px;font-weight:500;">把一句想法、一条爆款链接或一份商品卖点，直接拆成可执行分镜，再交付为能投放、能带货、能连载的商业成片。</p>
+          </div>
+          <div style="margin-top:32px;padding-top:20px;border-top:1.5px solid rgba(255,255,255,0.68);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+            <img src="./assets/official/wordmark-cyber-light.svg" alt="miraduo" style="height:34px;width:auto;filter:drop-shadow(0 6px 14px rgba(14,18,28,0.34));" />
+            <a href="./index-v4.html#studio" class="btn-ice-diamond btn-ice-sm silver-edge" style="--ebw:1.8px;">
+              <i class="star-spark">✦</i>
+              <span>立即生成分镜 →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bento-card span-1x1 bc-titanium silver-edge rv" style="--ebw:2.2px;">
+          <span class="corner-reticle" aria-hidden="true">+</span>
+          <div class="bc-kicker" style="color:#F5A8DC;">Business Matrix</div>
+          <div>
+            <div class="bc-big-num" style="background:linear-gradient(180deg,#FFFFFF,#8E9BB0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">07</div>
+            <p class="bc-p" style="color:#C8D2E2;">大变现业务全覆盖</p>
+            <div class="optic-trace" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <article class="bento-card span-1x1 bc-silver silver-edge rv" style="--ebw:2.2px;">
+          <div class="bc-kicker">Workflow</div>
+          <div>
+            <div class="bc-big-num">04<small style="font-size:.4em;color:#8E3B78;margin-left:4px;">步</small></div>
+            <p class="bc-p" style="font-weight:600;">灵感 · 分镜 · 生成 · 导出</p>
+          </div>
+        </article>
+
+        <article class="bento-card span-2x1 bc-silver silver-edge rv" style="--ebw:2.2px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+            <span class="mercury-eyebrow" style="font-size:11px;padding:4px 12px;"><i></i>Color Protection</span>
+            <span class="bc-big-num" style="margin-top:0;font-size:56px;">100%</span>
+          </div>
+          <p class="bc-p" style="font-weight:500;">商业样片、穿搭与美妆画面 100% 保留真实原色，绝不叠加滤镜；品牌识别全部交给重电镀铬银与饱满玫瑰粉。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 02 SERVICES（曜石舞台 × 唯一冰钻渐变蓝「生成可执行分镜」× 饱满玫瑰粉卡） ==================== -->
+  <section class="sec-stage-dark" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="mercury-eyebrow"><i></i>What we do</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Core <em>Services</em></h2>
+        </div>
+        <p class="sec-desc rv">四条核心商业能力，覆盖从一条带货短视频到一部连载精品剧的完整内容生产链路。</p>
+      </div>
+
+      <div class="bento-4 gap-tall">
+        <article class="bento-card span-2x2 svc-media-card silver-edge rv" style="--ebw:2.4px;">
+          <video muted loop playsinline autoplay preload="metadata" src="./assets/site-original/film-04-original.mp4"></video>
+          <div class="svc-media-scrim"></div>
+          <div class="svc-media-in">
+            <span class="mercury-tag">01 · Storyboard Studio</span>
+            <div>
+              <h3 class="bc-h3">说一句话，生成可执行分镜。</h3>
+              <p class="bc-p" style="max-width:440px;color:#E6ECF6;">粘贴爆款链接或写下故事梗概，自动拆解节奏、景别与台词，团队拿到就能拍、就能生成。</p>
+              <a href="./index-v4.html#studio" class="btn-ice-diamond btn-ice-sm silver-edge" style="margin-top:18px;--ebw:1.8px;">
+                <i class="star-spark">✦</i>
+                <span>生成可执行分镜 ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card span-2x1 sand-pink-surface silver-edge rv" style="--ebw:2.4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="bc-kicker">02 · Commerce Video</span>
+            <span class="stage-metal-pill"><i></i>ROI FOCUSED</span>
+          </div>
+          <div style="margin-top:16px;">
+            <h3 class="bc-h3">前三秒留人，后三秒成交。</h3>
+            <p class="bc-p" style="font-weight:500;">为美妆、服饰与消费品打造高点击带货短视频，卖点、质感与转化引导一次到位。</p>
+          </div>
+        </article>
+
+        <article class="bento-card span-1x1 svc-media-card silver-edge rv" style="--ebw:2.2px;min-height:240px;">
+          <video muted loop playsinline autoplay preload="metadata" src="./assets/site-original/film-05-original.mp4"></video>
+          <div class="svc-media-scrim"></div>
+          <div class="svc-media-in" style="padding:22px;">
+            <span class="mercury-tag" style="font-size:10.5px;">03 · AI Drama</span>
+            <div>
+              <h3 style="font-family:var(--f-cn-display);font-size:21px;font-weight:800;">精品剧与混制剧</h3>
+              <p style="font-size:13px;color:#E6ECF6;margin-top:4px;">跨镜头角色一致，按集连载变现</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card span-1x1 bc-silver silver-edge rv" style="--ebw:2.2px;min-height:240px;">
+          <span class="bc-kicker">04 · Virtual IP</span>
+          <div>
+            <h3 style="font-family:var(--f-cn-display);font-size:21px;font-weight:800;">真人与虚拟人 IP</h3>
+            <p style="font-size:13.5px;color:#262D3D;margin-top:6px;line-height:1.55;font-weight:500;">全天候产出口播、大片与种草矩阵，承接长期代言。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 03 STATEMENT（纯粹饱满玫瑰粉宣言胶囊 × 冰钻微星点睛） ==================== -->
+  <section class="sec-statement-tide">
+    <div class="wrap rv">
+      <h2 class="st-ttl">Vibe. Create.<br /><em class="silver-edge" style="--ebw:2.4px;">Monetize. <i class="star-spark" style="font-size:0.38em;vertical-align:super;color:#140A11;">✦</i></em></h2>
+      <p class="st-sub">灵感 · 创作 · 商业变现</p>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 04 WORKS ==================== -->
+  <section class="sec-heavy-silver" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="mercury-eyebrow"><i></i>Selected works</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Real <em>Works</em></h2>
+        </div>
+        <p class="sec-desc rv">重工拉丝钢银底板与暗枪铬金属相框压阵，作品影像 100% 保留真实原色，不加任何滤镜。</p>
+      </div>
+
+      <div class="work-bento">
+        <a href="#works" class="work-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="work-thumb"><img src="./assets/site-original/still-city-original.png" alt="" style="object-position:center 12%;" /></div>
+          <div class="work-foot"><div><div class="work-cat">Brand Film</div><div class="work-name">街头态度 · 时尚品牌大片</div></div><span class="work-go">↗</span></div>
+        </a>
+        <a href="#works" class="work-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="work-thumb"><img src="./assets/site-original/lipstick-reference-poster.jpg" alt="" /></div>
+          <div class="work-foot"><div><div class="work-cat">Commerce</div><div class="work-name">美妆口红 · 短视频带货</div></div><span class="work-go">↗</span></div>
+        </a>
+        <a href="#works" class="work-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="work-thumb"><img src="./assets/site-original/floating-outfit-showcase-20261106-poster.jpg" alt="" /></div>
+          <div class="work-foot"><div><div class="work-cat">Fashion</div><div class="work-name">悬浮穿搭 · 服饰种草</div></div><span class="work-go">↗</span></div>
+        </a>
+        <a href="#works" class="work-card land silver-edge rv" style="--ebw:2.2px;">
+          <div class="work-thumb"><img src="./assets/site-original/work-01.png" alt="" /></div>
+          <div class="work-foot"><div><div class="work-cat">AI Drama</div><div class="work-name">白蛇 · AI 精品剧</div></div><span class="work-go">↗</span></div>
+        </a>
+        <a href="#works" class="work-card land silver-edge rv" style="--ebw:2.2px;">
+          <div class="work-thumb"><img src="./assets/site-original/work-03.png" alt="" /></div>
+          <div class="work-foot"><div><div class="work-cat">AI Drama</div><div class="work-name">赴约卅年 · 史诗短剧</div></div><span class="work-go">↗</span></div>
+        </a>
+        <a href="#works" class="work-card land silver-edge rv" style="--ebw:2.2px;">
+          <div class="work-thumb"><img src="./assets/site-original/work-05.png" alt="" /></div>
+          <div class="work-foot"><div><div class="work-cat">Hybrid Drama</div><div class="work-name">Green Apocalypse · 混制剧</div></div><span class="work-go">↗</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 05 IDENTITY ==================== -->
+  <section class="sec-stage-dark" id="identity">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="mercury-eyebrow"><i></i>Brand identity</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Visual <em>Identity</em></h2>
+        </div>
+        <p class="sec-desc rv">锁死官方标准字轮廓，外切 8 面高反差重枪铬银棱角，内融斜切刀锋玫瑰粉金属芯，配 4% 冰钻渐变蓝精准点睛。</p>
+      </div>
+
+      <div class="id-bento">
+        <figure class="id-photo-card silver-edge rv" style="--ebw:2.2px;">
+          <img class="bg" src="./assets/site-original/still-city-original.png" alt="" style="object-position:center 25%;" />
+          <img class="mark" src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" />
+          <figcaption><b>01</b>街头影像 × 重银粉棱</figcaption>
+        </figure>
+        <figure class="id-photo-card silver-edge rv" style="--ebw:2.2px;">
+          <img class="bg" src="./assets/site-original/still-dusk-original.png" alt="" style="object-position:center 30%;" />
+          <img class="mark" src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" />
+          <figcaption><b>02</b>暮色影像 × 重银粉棱</figcaption>
+        </figure>
+        <figure class="id-photo-card silver-edge rv" style="--ebw:2.2px;">
+          <img class="bg" src="./assets/site-original/lipstick-reference-poster.jpg" alt="" style="object-position:center 30%;" />
+          <img class="mark" src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" />
+          <figcaption><b>03</b>美妆影像 × 重银粉棱</figcaption>
+        </figure>
+
+        <div class="id-pink-wide sand-pink-surface silver-edge rv" style="--ebw:2.4px;">
+          <div>
+            <div class="bc-kicker">Heavy Silver × Entertainment Pink</div>
+            <h3 class="bc-h3" style="margin-top:12px;">重电镀银棱配饱满玫瑰粉，<br />全网一眼认出 miraduo。</h3>
+          </div>
+          <div class="av-row">
+            <div class="av"><div class="av-c" style="background:var(--heavy-silver-card);"><img src="./assets/official/m-cyber-light.svg" alt="" /></div><span>重工铬银</span></div>
+            <div class="av"><div class="av-c" style="background:#0C0E15;"><img src="./assets/official/m-cyber-dark.svg" alt="" /></div><span>舞台曜石</span></div>
+            <div class="av"><div class="av-c" style="background:linear-gradient(135deg,#0B2447,#3594FF);"><img src="./assets/official/m-cyber-dark.svg" alt="" /></div><span>冰钻点睛</span></div>
+            <div class="av"><div class="av-c" style="background-image:linear-gradient(rgba(12,14,20,0.36),rgba(12,14,20,0.36)),url('./assets/site-original/still-dusk-original.png');"><img src="./assets/official/m-cyber-dark.svg" alt="" /></div><span>原站影像</span></div>
+          </div>
+        </div>
+
+        <div class="id-chrome-side bc-silver silver-edge rv" style="--ebw:2.2px;">
+          <div>
+            <div class="bc-kicker">Design System</div>
+            <h3 style="font-family:var(--f-cn-display);font-size:22px;font-weight:800;margin-top:14px;">完整 VI 与银粉规范</h3>
+            <p style="font-size:13.5px;color:#262D3D;font-weight:500;margin-top:6px;">查看重银粉棱 Logo、材质色卡与社交规范全集。</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+            <a href="./vi.html" class="btn-ice-diamond btn-ice-sm silver-edge" style="--ebw:1.6px;">打开 VI ↗</a>
+            <a href="./palette.html" class="svc-link-pill" style="margin-top:0;">配色实验 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft-top">
+        <nav class="ft-social" aria-label="社交平台">
+          <a href="#identity">小红书</a>
+          <a href="#identity">抖音</a>
+          <a href="#identity">微信</a>
+          <a href="#identity">X</a>
+        </nav>
+        <div class="ft-mark-stage">
+          <img class="ft-mark" src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" />
+        </div>
+      </div>
+
+      <div class="ft-gap"></div>
+
+      <div class="ft-bot">
+        <div>
+          <div class="ft-label">miraduo family</div>
+          <nav class="ft-menu">
+            <a href="./index-v4.html#studio">miraduo Studio</a>
+            <a href="#works">miraduo Works</a>
+            <a href="./vi.html">miraduo Identity</a>
+            <a href="./palette.html">miraduo Colors</a>
+          </nav>
+        </div>
+        <div class="ft-legal">
+          <nav><a href="#top">Privacy</a><a href="#top">Contact</a></nav>
+          <p>© 2026 miraduo · 重电镀铬银 × 娱乐玫瑰粉 × 冰钻蓝点睛 · 做可以变现的内容。</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./cyber-logo-3d.js?v=26"></script>
+  <script src="./editorial.js?v=26"></script>
+</body>
+</html>

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miraduo — 银粉 Logo 与完整 VI 体系</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    /* ==========================================================================
+       VI 专属成品展示页补充样式（复用 style.css 双外观 Token、镜银倒角与统一字体）
+       ========================================================================== */
+    .vi-hero {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 108px 24px 56px;
+      overflow: hidden;
+      background: #14101A;
+    }
+    .vi-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./assets/shore-day.jpg');
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.55s var(--ease), transform 0.8s var(--ease);
+    }
+    [data-theme="dark"] .vi-hero-bg {
+      background-image: url('./assets/shore-night.jpg');
+    }
+    .vi-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(25,18,30,0.22) 0%, rgba(25,18,30,0.08) 45%, rgba(25,18,30,0.46) 100%);
+    }
+    [data-theme="dark"] .vi-hero-scrim {
+      background: linear-gradient(180deg, rgba(13,11,18,0.42) 0%, rgba(13,11,18,0.24) 50%, rgba(13,11,18,0.72) 100%);
+    }
+    .vi-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      width: 100%;
+      margin: auto;
+      text-align: center;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .vi-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(20, 15, 26, 0.36);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+    }
+    .vi-hero-sig {
+      width: min(640px, 84vw);
+      height: auto;
+      filter: drop-shadow(0 28px 54px rgba(148, 61, 103, 0.34));
+      transition: transform 0.45s var(--ease);
+    }
+    .vi-hero-sig:hover { transform: scale(1.02); }
+    .vi-hero-title {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-shadow: 0 6px 26px rgba(20, 12, 24, 0.28);
+    }
+    .vi-hero-sub {
+      max-width: 640px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 2px 12px rgba(20, 12, 24, 0.35);
+    }
+    .vi-hero-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    /* Section Headers */
+    .vi-part-banner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 36px;
+    }
+
+    /* Logo Cards Grid */
+    .logo-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .logo-specimen {
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .logo-specimen:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--glass-shadow);
+    }
+    .logo-canvas {
+      min-height: 210px;
+      padding: 36px 32px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .logo-canvas.bg-paper { background: linear-gradient(145deg, #FFFFFF 0%, #F8F3F7 100%); }
+    .logo-canvas.bg-dark { background: linear-gradient(145deg, #16111D 0%, #24172A 100%); }
+    .logo-canvas.bg-shore-day { background-image: url('./assets/shore-day.jpg'); }
+    .logo-canvas.bg-shore-night { background-image: url('./assets/shore-night.jpg'); }
+    .logo-canvas.bg-cinema { background-image: url('./assets/site-original/still-dusk-original.png'); }
+    .logo-canvas.bg-tide { background-image: url('./assets/f30-tide.jpg'); }
+    .logo-canvas img {
+      max-width: min(320px, 78%);
+      max-height: 92px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .logo-meta {
+      padding: 20px 24px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .logo-meta h3 { font-size: 16.5px; font-weight: 600; color: var(--ink); }
+    .logo-meta p { font-size: 13.5px; color: var(--ink-sub); margin-top: 4px; line-height: 1.6; }
+    .logo-tag {
+      flex-shrink: 0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--select-bg);
+      color: var(--select-ink);
+    }
+
+    /* Art m Row */
+    .m-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .m-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+    }
+    .m-stage {
+      height: 156px;
+      display: grid;
+      place-items: center;
+      background-size: cover;
+      background-position: center;
+    }
+    .m-stage img { width: 72px; height: auto; filter: drop-shadow(0 12px 24px rgba(32, 16, 28, 0.2)); }
+    .m-info { padding: 14px 16px 16px; }
+    .m-info strong { display: block; font-size: 14px; font-weight: 600; }
+    .m-info span { display: block; font-size: 12.5px; color: var(--ink-sub); margin-top: 3px; }
+
+    /* Interactive Logo Backdrop Stage */
+    .backdrop-lab {
+      margin-top: 28px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+    }
+    .backdrop-controls {
+      padding: 26px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .backdrop-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .bd-btn {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--rule);
+      background: var(--inset);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.22s var(--ease);
+    }
+    .bd-btn.is-active {
+      border-color: rgba(234, 129, 179, 0.72);
+      background: var(--select-bg);
+      color: var(--select-ink);
+      font-weight: 600;
+    }
+    .backdrop-preview {
+      min-height: 360px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 40px;
+      background-size: cover;
+      background-position: center;
+      transition: background 0.45s var(--ease);
+    }
+    .clearspace-box {
+      position: relative;
+      padding: 26px 38px;
+      border-radius: 20px;
+      transition: all 0.28s var(--ease);
+    }
+    .clearspace-box.show-guide {
+      outline: 1.5px dashed rgba(234, 129, 179, 0.9);
+      background: rgba(234, 129, 179, 0.08);
+    }
+    .clearspace-label {
+      display: none;
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #EA81B3;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .clearspace-box.show-guide .clearspace-label { display: block; }
+
+    /* Color Swatches */
+    .color-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .swatch-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      text-align: left;
+      transition: transform 0.25s var(--ease);
+    }
+    .swatch-card:hover { transform: translateY(-3px); }
+    .swatch-chip { height: 96px; position: relative; }
+    .swatch-body { padding: 12px 14px 14px; }
+    .swatch-body strong { display: block; font-size: 13.5px; font-weight: 600; }
+    .swatch-hex { display: block; font-size: 12px; color: var(--rose-action); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .swatch-role { display: block; font-size: 11.5px; color: var(--ink-sub); margin-top: 4px; line-height: 1.45; }
+
+    .f30-origin-card {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      color: #FFFFFF;
+      background: url('./assets/f30-tide.jpg') center/cover no-repeat;
+    }
+    .f30-origin-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,14,24,0.06) 35%, rgba(20,14,24,0.72) 100%);
+    }
+    .f30-origin-content { position: relative; z-index: 2; }
+    .ratio-bar {
+      margin-top: 14px;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Material Showcase on Real Website Image */
+    .material-stage {
+      margin-top: 28px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      padding: 36px 28px;
+      background: url('./assets/shore-day.jpg') center/cover no-repeat;
+    }
+    [data-theme="dark"] .material-stage {
+      background-image: url('./assets/shore-night.jpg');
+    }
+    .material-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .mat-tile {
+      border-radius: 20px;
+      padding: 20px 16px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mat-solid { background: var(--paper); border: 1px solid var(--rule); color: var(--ink); }
+    .mat-mist { background: rgba(255,255,255,0.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #19171E; }
+    .mat-frost { background: rgba(255,255,255,0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #19171E; }
+    .mat-liquid { background: var(--glass-bg); backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%); box-shadow: var(--glass-inset); color: var(--ink); }
+    .mat-lens { background: rgba(255,255,255,0.34); backdrop-filter: blur(4px) saturate(158%); -webkit-backdrop-filter: blur(4px) saturate(158%); color: #19171E; }
+    [data-theme="dark"] .mat-mist { background: rgba(24,20,32,0.88); color: #F7F4FA; }
+    [data-theme="dark"] .mat-frost { background: rgba(24,20,32,0.82); color: #F7F4FA; }
+    [data-theme="dark"] .mat-lens { background: rgba(24,20,32,0.44); color: #F7F4FA; }
+
+    /* Typography Specimen */
+    .type-specimen {
+      margin-top: 28px;
+      border-radius: 28px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .type-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .type-meta { font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    /* Original Photography & 3D Icons Gallery */
+    .vi-photo-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .vi-photo-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+    }
+    .vi-photo-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+    .vi-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .vi-photo-card:hover .vi-photo-wrap img { transform: scale(1.04); }
+    .vi-photo-wm {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(18, 14, 24, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    .vi-photo-wm img { width: auto; height: 11px; }
+    .vi-photo-cap { padding: 14px 16px; }
+    .vi-photo-cap strong { display: block; font-size: 14px; font-weight: 600; }
+    .vi-photo-cap span { display: block; font-size: 12px; color: var(--ink-sub); margin-top: 3px; }
+
+    /* Icons Strip */
+    .vi-icons-row {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .vi-icon-tile {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .vi-icon-tile img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .vi-icon-tile div { padding: 12px 16px; font-size: 13px; color: var(--ink-sub); }
+    .vi-icon-tile strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
+
+    @media (max-width: 980px) {
+      .logo-grid-4, .color-layout, .backdrop-lab { grid-template-columns: 1fr; }
+      .backdrop-controls { border-right: none; border-bottom: 1px solid var(--rule); }
+      .m-grid-4, .vi-photo-grid, .vi-icons-row { grid-template-columns: repeat(2, 1fr); }
+      .material-grid { grid-template-columns: repeat(2, 1fr); }
+      .type-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media (max-width: 600px) {
+      .swatch-grid, .m-grid-4, .vi-photo-grid, .vi-icons-row, .material-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== MINIMAL FLOATING TOP BAR ==================== -->
+  <header class="top-chrome-bar" id="top-chrome-bar" data-bar-light="true">
+    <a href="./index.html" class="top-logo-link" aria-label="返回 miraduo 官网">
+      <img src="./assets/official/wordmark-white.svg" alt="miraduo" class="logo-for-dark" style="filter:drop-shadow(0 2px 10px rgba(0,0,0,0.45));" />
+      <img src="./assets/official/wordmark-rose.svg" alt="miraduo" class="logo-for-light" />
+    </a>
+
+    <div class="top-right-cluster">
+      <div class="theme-toggle-pill chrome bw-1" role="group" aria-label="切换日潮浅色与夜潮深色">
+        <button class="t-btn is-active" data-set-theme="light">日潮浅</button>
+        <button class="t-btn" data-set-theme="dark">夜潮深</button>
+      </div>
+
+      <div class="glass-pill-control chrome bw-1">
+        <a href="#logo-system" class="pill-chip-btn">01 Logo 体系</a>
+        <a href="#vi-system" class="pill-chip-btn">02 完整 VI</a>
+        <a href="./index.html" class="pill-chip-btn" style="font-weight:600;">返回官网</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO: PINK SAND × SILVER BRAND IDENTITY ==================== -->
+  <section class="vi-hero" id="top">
+    <div class="vi-hero-bg"></div>
+    <div class="vi-hero-scrim"></div>
+    <div class="vi-hero-inner">
+      <span class="vi-hero-pill chrome bw-1">miraduo 粉银赛博科技感 Logo 与完整 VI 体系 · 100% 匹配原网站真图</span>
+      <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo 粉银赛博金属字标" class="vi-hero-sig" />
+      <h1 class="vi-hero-title">粉银赛博棱角 Logo 与完整 VI 体系</h1>
+      <p class="vi-hero-sub">
+        严格保留原版 miraduo 轮廓与镂空结构，告别气球感与纯黑块，升级为 Cybertruck 风格拉丝冷银 × 阳极粉银棱角折面金属；全页实景与作品图均直接调用 CNB 原生产网站真实素材，零 AI 生图。
+      </p>
+      <div class="vi-hero-nav">
+        <a href="#logo-system" class="btn btn-rose chrome bw-1">第一部分：Logo 体系</a>
+        <a href="#vi-system" class="btn btn-glass chrome bw-1" style="color:#FFFFFF;">第二部分：完整 VI 体系</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PART 1: LOGO SYSTEM ==================== -->
+  <section class="section-pad" id="logo-system">
+    <div class="wrap">
+      <div class="vi-part-banner">
+        <div>
+          <div class="kicker">01 / LOGO SYSTEM</div>
+          <h2 class="sec-h2">第一部分：银粉原版 Logo 体系</h2>
+          <p class="sec-desc">
+            告别纯黑死板色块。所有平面与立体字标均基于原版 miraduo 路径无损呈现（a / d / o 内孔完整镂空），按浅底、深底与立体展示三大场景自动匹配银粉色调。
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Main Wordmark Variants -->
+      <div class="logo-grid-4">
+        <article class="logo-specimen chrome bw-1">
+          <div class="logo-canvas" style="background:linear-gradient(145deg,#120F18 0%,#221728 100%);">
+            <img src="./assets/official/wordmark-cyber-dark.svg" alt="粉银赛博金属主标（深底版）" style="max-height:106px;filter:drop-shadow(0 18px 34px rgba(234,129,179,0.28));" />
+          </div>
+          <div class="logo-meta">
+            <div>
+              <h3>粉银赛博棱角金属主标（深底 / 大片版）</h3>
+              <p>Cybertruck 拉丝冷银 × 阳极粉银斜切折面 + 45° 刀锋反光，用于官网首屏、夜潮模式与社交横幅。</p>
+            </div>
+            <span class="logo-tag">赛博核心主标</span>
+          </div>
+        </article>
+
+        <article class="logo-specimen chrome bw-1">
+          <div class="logo-canvas bg-paper">
+            <img src="./assets/official/wordmark-cyber-light.svg" alt="粉银赛博金属主标（浅底版）" style="max-height:106px;filter:drop-shadow(0 12px 24px rgba(88,99,111,0.16));" />
+          </div>
+          <div class="logo-meta">
+            <div>
+              <h3>粉银赛博棱角金属主标（日潮浅底版）</h3>
+              <p>增强冷钛银暗折角与 CNC 倒角描边，用于浅色顶栏、纯白/粉沙纸面与冷白头像，彻底告别死黑与气球感。</p>
+            </div>
+            <span class="logo-tag">浅底专用</span>
+          </div>
+        </article>
+
+        <article class="logo-specimen chrome bw-1">
+          <div class="logo-canvas" style="background-image:url('./assets/site-original/still-dusk-original.png');">
+            <img src="./assets/official/wordmark-cyber-dark.svg" alt="原网站封面实景叠印" style="max-height:92px;filter:drop-shadow(0 12px 28px rgba(0,0,0,0.45));" />
+          </div>
+          <div class="logo-meta">
+            <div>
+              <h3>原网站封面大片实景适配</h3>
+              <p>直接叠印在生产网站真实封面（still-dusk-original.png）之上，锐利冷银折光自然融入时尚影像。</p>
+            </div>
+            <span class="logo-tag">原图实测</span>
+          </div>
+        </article>
+
+        <article class="logo-specimen chrome bw-1">
+          <div class="logo-canvas" style="background-image:url('./assets/site-original/still-city-original.png');">
+            <div style="padding:12px 24px;border-radius:999px;background:rgba(16,12,22,0.52);backdrop-filter:blur(12px);">
+              <img src="./assets/official/wordmark-white.svg" alt="短视频安全区纯白水印标" style="max-height:34px;" />
+            </div>
+          </div>
+          <div class="logo-meta">
+            <div>
+              <h3>纯净反白 · 短视频安全区水印标</h3>
+              <p>用于原网站竖屏/横屏短视频角落轻雾胶囊，小尺寸极速识别且 100% 不干扰画面原色。</p>
+            </div>
+            <span class="logo-tag">视频水印</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Art m Family -->
+      <div style="margin-top:42px;">
+        <h3 style="font-size:20px;font-weight:600;">独立艺术 m 符号家族（头像 / App 图标 / 玻璃透镜）</h3>
+        <p style="font-size:14px;color:var(--ink-sub);margin-top:6px;">保留原版流动手写 m 轮廓，按尺寸分级调用抛光镜银 3D 版与极简矢量版。</p>
+      </div>
+
+      <div class="m-grid-4">
+        <div class="m-card">
+          <div class="m-stage" style="background:linear-gradient(145deg,#FFFFFF,#F0E8F2);">
+            <img src="./assets/official/m-cyber-light.svg" alt="赛博粉银棱角 m 浅底版" />
+          </div>
+          <div class="m-info">
+            <strong>赛博粉银棱角 m（浅底）</strong>
+            <span>主推冷白/日潮头像与图标</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-stage" style="background:linear-gradient(145deg,#120F18,#24182B);">
+            <img src="./assets/official/m-cyber-dark.svg" alt="赛博粉银棱角 m 深底版" />
+          </div>
+          <div class="m-info">
+            <strong>赛博粉银棱角 m（夜潮）</strong>
+            <span>深色头像 / 分享卡角标</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-stage" style="background-image:url('./assets/shore-day.jpg');">
+            <img src="./assets/official/m-chrome-light.webp" alt="抛光镜银 m" />
+          </div>
+          <div class="m-info">
+            <strong>抛光液态镜银 m</strong>
+            <span>玻璃透镜与悬浮控件</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-stage" style="background:linear-gradient(145deg,#F7B8D6,#EA81B3 58%,#B8447C);">
+            <img src="./assets/official/m-white.svg" alt="极简亮玫白 m" />
+          </div>
+          <div class="m-info">
+            <strong>极简亮玫白标 m</strong>
+            <span>16–32px Favicon / 极小图标</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Backdrop Stage -->
+      <div class="backdrop-lab chrome bw-2">
+        <div class="backdrop-controls">
+          <div>
+            <h3 style="font-size:17px;font-weight:600;">网站现有底图 · 实时适配检视台</h3>
+            <p style="font-size:13px;color:var(--ink-sub);margin-top:4px;">点击切换网站原有背景，实时核验银粉 Logo 与镜银 m 的对比度与净空比例。</p>
+          </div>
+          <div class="backdrop-list" id="bd-list">
+            <button class="bd-btn is-active" data-bd="shore-day">日潮粉沙滩</button>
+            <button class="bd-btn" data-bd="f30-tide">F30 粉浪潮线</button>
+            <button class="bd-btn" data-bd="shore-night">夜潮水银</button>
+            <button class="bd-btn" data-bd="hero-cinema">原站暮色封面</button>
+            <button class="bd-btn" data-bd="paper">极净冷白底</button>
+            <button class="bd-btn" data-bd="night-solid">夜潮深黑底</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <button class="btn btn-glass" id="toggle-guide" style="padding:8px 14px;font-size:12.5px;">显示 1/4 净空标尺</button>
+          </div>
+          <div style="font-size:12.5px;color:var(--ink-sub);line-height:1.65;padding-top:10px;border-top:1px solid var(--rule);">
+            <strong style="color:var(--ink);display:block;margin-bottom:4px;">Logo 锁定红线</strong>
+            导航完整字标宽度 ≥ 84px；四周留白 ≥ 字标高度的 1/4；严禁拉伸变形、严禁替换原字体、严禁退回纯黑实心块。
+          </div>
+        </div>
+
+        <div class="backdrop-preview" id="bd-preview" style="background-image:url('./assets/shore-day.jpg');">
+          <div class="clearspace-box" id="bd-guide-box">
+            <span class="clearspace-label">安全净空 ≥ 1/4 字高</span>
+            <img id="bd-wordmark" src="./assets/official/wordmark-pink-silver.svg" alt="miraduo 实时预览" style="height:56px;width:auto;" />
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,0.22);backdrop-filter:blur(16px);">
+            <img id="bd-m" src="./assets/official/m-chrome-light.webp" alt="艺术 m" style="height:34px;width:auto;" />
+            <span id="bd-caption" style="font-size:13px;font-weight:500;color:#241926;">当前底图：日潮粉沙滩 · 推荐浅底银粉矢量 / 3D 粉银标</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PART 2: COMPLETE VI SYSTEM ==================== -->
+  <section class="section-pad" id="vi-system" style="background:var(--sand-band);border-top:1px solid var(--rule);">
+    <div class="wrap">
+      <div class="vi-part-banner">
+        <div>
+          <div class="kicker">02 / VISUAL IDENTITY SYSTEM</div>
+          <h2 class="sec-h2">第二部分：完整 VI 视觉识别体系</h2>
+          <p class="sec-desc">
+            围绕「粉沙滩 × 银色未来感」构建色彩、液态玻璃材质、统一无衬线排版、3D 粉银图标语言与互联网社交落地套件，全线匹配本网站现有原图。
+          </p>
+        </div>
+      </div>
+
+      <!-- 2.1 Color System -->
+      <h3 style="font-size:20px;font-weight:600;margin-bottom:16px;">2.1 三元色彩体系：冷钛银 + 粉沙滩 + 曜石深黑（第 3 视觉焦点锚点）</h3>
+      <div class="color-layout">
+        <div class="swatch-grid">
+          <button class="swatch-card" data-copy="#EA81B3">
+            <div class="swatch-chip" style="background:linear-gradient(135deg,#F3A3C9,#EA81B3 55%,#D95B96);"></div>
+            <div class="swatch-body">
+              <strong>品牌亮玫瑰</strong>
+              <span class="swatch-hex">#EA81B3</span>
+              <span class="swatch-role">3D 粉银金属主反射面与品牌氛围核心粉</span>
+            </div>
+          </button>
+          <button class="swatch-card" data-copy="#EBC1D7">
+            <div class="swatch-chip" style="background:#EBC1D7;"></div>
+            <div class="swatch-body">
+              <strong>受光干粉沙</strong>
+              <span class="swatch-hex">#EBC1D7</span>
+              <span class="swatch-role">大面积柔和品牌底衬与日潮过渡带</span>
+            </div>
+          </button>
+          <button class="swatch-card" data-copy="#D4DCE5">
+            <div class="swatch-chip" style="background:linear-gradient(135deg,#FFFFFF,#F4F7FB 30%,#D4DCE5 65%,#8B97A6);"></div>
+            <div class="swatch-body">
+              <strong>液态冷钛银</strong>
+              <span class="swatch-hex">#D4DCE5</span>
+              <span class="swatch-role">3D 棱角切面高光、金属倒角与科技骨架</span>
+            </div>
+          </button>
+          <button class="swatch-card" data-copy="#110F16">
+            <div class="swatch-chip" style="background:linear-gradient(135deg,#252130,#110F16 60%,#08070B);"></div>
+            <div class="swatch-body">
+              <strong>曜石深黑（第 3 焦点色）</strong>
+              <span class="swatch-hex">#110F16</span>
+              <span class="swatch-role">主按钮、高对比标题与暗场压阵，守住银粉高级感</span>
+            </div>
+          </button>
+          <button class="swatch-card" data-copy="#DEA1B3">
+            <div class="swatch-chip" style="background:#DEA1B3;"></div>
+            <div class="swatch-body">
+              <strong>湿沙薄水粉</strong>
+              <span class="swatch-hex">#DEA1B3</span>
+              <span class="swatch-role">薄水层微加深面与潮线过渡</span>
+            </div>
+          </button>
+          <button class="swatch-card" data-copy="#769EC2">
+            <div class="swatch-chip" style="background:#769EC2;"></div>
+            <div class="swatch-body">
+              <strong>冷水冰蓝反射</strong>
+              <span class="swatch-hex">#769EC2</span>
+              <span class="swatch-role">严格克制 2–3%，拉冷色温防俗甜</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="f30-origin-card chrome bw-2">
+          <div class="f30-origin-content">
+            <span style="font-size:12px;letter-spacing:0.1em;opacity:0.88;">色彩来源原图 · F30 粉沙滩潮线</span>
+            <h4 style="font-size:20px;font-weight:600;margin-top:4px;">三层空间面积秩序</h4>
+            <p style="font-size:13px;line-height:1.6;opacity:0.92;margin-top:6px;">
+              情绪层（首屏/横幅）充分展开粉沙与银色；画廊层退回极净白/夜潮黑让作品保留 100% 原色；工作台坚持 100% 实底高对比。
+            </p>
+            <div class="ratio-bar" title="粉 68% / 银白 21% / 淡紫 8% / 冰蓝 3%">
+              <span style="width:68%;background:#EA81B3;"></span>
+              <span style="width:21%;background:#FBF8FF;"></span>
+              <span style="width:8%;background:#897A9E;"></span>
+              <span style="width:3%;background:#769EC2;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 5-Tier Liquid Glass Materials -->
+      <div style="margin-top:46px;">
+        <h3 style="font-size:20px;font-weight:600;">2.2 液态镜银倒角 × 五级材质系统（叠在网站真实底图上实测）</h3>
+        <p style="font-size:14px;color:var(--ink-sub);margin-top:6px;">从 100% 不透明实底到局部光学透镜，右上角切换「日潮浅 / 夜潮深」可同步核验双外观材质表现。</p>
+      </div>
+      <div class="material-stage chrome bw-2">
+        <div class="material-grid">
+          <div class="mat-tile mat-solid">
+            <span style="font-size:11.5px;opacity:0.65;">01 · SOLID</span>
+            <div>
+              <strong style="display:block;font-size:15px;">100% 实底</strong>
+              <p style="font-size:12.5px;opacity:0.8;margin-top:4px;">表单、分镜输入、正文阅读，零透明高对比。</p>
+            </div>
+          </div>
+          <div class="mat-tile mat-mist">
+            <span style="font-size:11.5px;opacity:0.65;">02 · MIST</span>
+            <div>
+              <strong style="display:block;font-size:15px;">轻雾 8px</strong>
+              <p style="font-size:12.5px;opacity:0.8;margin-top:4px;">浮动顶栏、轻量筛选胶囊与导航底托。</p>
+            </div>
+          </div>
+          <div class="mat-tile mat-frost">
+            <span style="font-size:11.5px;opacity:0.65;">03 · FROST</span>
+            <div>
+              <strong style="display:block;font-size:15px;">磨砂 16px</strong>
+              <p style="font-size:12.5px;opacity:0.8;margin-top:4px;">菜单面板、AI 对话磨砂气泡与抽屉层。</p>
+            </div>
+          </div>
+          <div class="mat-tile mat-liquid chrome bw-2">
+            <span style="font-size:11.5px;opacity:0.7;">04 · LIQUID GLASS</span>
+            <div>
+              <strong style="display:block;font-size:15px;">液态玻璃 22px</strong>
+              <p style="font-size:12.5px;opacity:0.82;margin-top:4px;">配 2.5px 液态镜银倒角与顶缘内高光。</p>
+            </div>
+          </div>
+          <div class="mat-tile mat-lens chrome bw-1">
+            <span style="font-size:11.5px;opacity:0.7;">05 · LENS</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <img src="./assets/official/m-chrome-light.webp" alt="艺术 m 透镜" style="width:42px;height:auto;" />
+              <strong style="display:block;font-size:15px;">艺术 m 透镜</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 Unified Typography -->
+      <div style="margin-top:46px;">
+        <h3 style="font-size:20px;font-weight:600;">2.3 全站统一无衬线字体体系（中英文彻底统一）</h3>
+        <p style="font-size:14px;color:var(--ink-sub);margin-top:6px;">全站统一使用苹果成对无衬线体系（SF Pro + PingFang SC），取消割裂的代码等宽字体与衬线宋体，数字采用等宽对齐。</p>
+      </div>
+      <div class="type-specimen">
+        <div class="type-row">
+          <div class="type-meta">首屏主标题 · 52px / 700</div>
+          <div style="font-size:clamp(30px,4vw,52px);font-weight:700;letter-spacing:-0.025em;line-height:1.12;">从分镜到成片，做可以变现的内容。</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">章节主标题 · 34px / 600</div>
+          <div style="font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.02em;line-height:1.2;">miraduo · Pink Sand Beach × Silver Futurism</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">正文与说明 · 15.5px / 400</div>
+          <div style="font-size:15.5px;color:var(--ink-sub);line-height:1.75;">中文字与英文字母保持一致的现代几何比例、字重与行高，无论是商业广告脚本、AI 精品剧分镜还是社交传播文案，都能保持干净高级的视觉呼吸感。</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">引导标与编号 · 12px / 500</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+            <span class="kicker">01 / CREATION ENTRY</span>
+            <span style="padding:4px 12px;border-radius:999px;background:var(--select-bg);color:var(--select-ink);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;">9:16 竖屏成片 · 00:32</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.4 Original Production Website Real Works (Zero AI Generated) -->
+      <div style="margin-top:46px;">
+        <h3 style="font-size:20px;font-weight:600;">2.4 原网站真实作品原色保护（直接调用 CNB 原生产网站素材，零 AI 生图）</h3>
+        <p style="font-size:14px;color:var(--ink-sub);margin-top:6px;">全部采用原生产网站真实封面与案例图，100% 保留原色不加粉色滤镜；品牌识别依靠赛博粉银字标与安全区水印。</p>
+      </div>
+      <div class="vi-photo-grid">
+        <div class="vi-photo-card">
+          <div class="vi-photo-wrap">
+            <img src="./assets/site-original/still-city-original.png" alt="原网站街头封面" />
+            <div class="vi-photo-wm"><img src="./assets/official/wordmark-white.svg" alt="miraduo" /></div>
+          </div>
+          <div class="vi-photo-cap"><strong>原网站街头封面</strong><span>ui/mira/assets/cover 原图</span></div>
+        </div>
+        <div class="vi-photo-card">
+          <div class="vi-photo-wrap">
+            <img src="./assets/site-original/still-dusk-original.png" alt="原网站暮色封面" />
+            <div class="vi-photo-wm"><img src="./assets/official/wordmark-white.svg" alt="miraduo" /></div>
+          </div>
+          <div class="vi-photo-cap"><strong>原网站暮色封面</strong><span>ui/mira/assets/cover 原图</span></div>
+        </div>
+        <div class="vi-photo-card">
+          <div class="vi-photo-wrap">
+            <img src="./assets/site-original/lipstick-reference-poster.jpg" alt="原网站口红带货案例" />
+            <div class="vi-photo-wm"><img src="./assets/official/wordmark-white.svg" alt="miraduo" /></div>
+          </div>
+          <div class="vi-photo-cap"><strong>短视频美妆带货案例</strong><span>app/static/viral-library 原图</span></div>
+        </div>
+        <div class="vi-photo-card">
+          <div class="vi-photo-wrap">
+            <img src="./assets/site-original/floating-outfit-showcase-20261106-poster.jpg" alt="原网站悬浮穿搭案例" />
+            <div class="vi-photo-wm"><img src="./assets/official/wordmark-white.svg" alt="miraduo" /></div>
+          </div>
+          <div class="vi-photo-cap"><strong>服饰悬浮穿搭案例</strong><span>app/static/viral-library 原图</span></div>
+        </div>
+      </div>
+
+      <div class="vi-icons-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="vi-icon-tile">
+          <img src="./assets/site-original/work-01.png" alt="原网站精品剧案例 1" />
+          <div><strong>AI 精品剧原图 01</strong>app/static/canvas-dist 原图</div>
+        </div>
+        <div class="vi-icon-tile">
+          <img src="./assets/site-original/work-02.png" alt="原网站精品剧案例 2" />
+          <div><strong>AI 精品剧原图 02</strong>app/static/canvas-dist 原图</div>
+        </div>
+        <div class="vi-icon-tile">
+          <img src="./assets/site-original/work-03.png" alt="原网站精品剧案例 3" />
+          <div><strong>AI 精品剧原图 03</strong>app/static/canvas-dist 原图</div>
+        </div>
+      </div>
+
+      <!-- 2.5 Social Network Application Preview -->
+      <div style="margin-top:46px;">
+        <h3 style="font-size:20px;font-weight:600;">2.5 互联网社交网络应用套件（头像 · 主页横幅 · 转发卡）</h3>
+        <p style="font-size:14px;color:var(--ink-sub);margin-top:6px;">以小红书、抖音、微信、X 与 AI 对话界面为主阵地，全部采用银粉 Logo 与网站现有底图。</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:18px;" class="color-layout">
+        <div class="social-card" style="padding:22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <strong style="font-size:16px;">小红书 / 抖音 / X 官方主页顶部背景</strong>
+            <div style="display:flex;gap:6px;">
+              <button class="bd-btn is-active" data-pf-bg="shore-day" style="padding:5px 10px;">日潮</button>
+              <button class="bd-btn" data-pf-bg="f30-tide" style="padding:5px 10px;">粉浪</button>
+              <button class="bd-btn" data-pf-bg="shore-night" style="padding:5px 10px;">夜潮</button>
+            </div>
+          </div>
+          <div id="vi-pf-banner" style="height:152px;border-radius:18px;background:url('./assets/site-original/still-dusk-original.png') center/cover no-repeat;display:grid;place-items:center;position:relative;overflow:hidden;">
+            <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,0.42));" />
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:-24px;padding:0 16px;position:relative;z-index:2;">
+            <div style="width:60px;height:60px;border-radius:50%;overflow:hidden;border:3px solid var(--paper);background:linear-gradient(145deg,#120F18,#24182B);display:grid;place-items:center;flex-shrink:0;">
+              <img src="./assets/official/m-cyber-dark.svg" alt="m" style="width:62%;" />
+            </div>
+            <div style="padding-top:24px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="./assets/official/wordmark-cyber-light.svg" alt="miraduo" class="footer-wm-light" style="height:18px;width:auto;" />
+                <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" class="footer-wm-dark" style="height:18px;width:auto;" />
+                <span class="logo-tag">官方账号</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--ink-sub);margin-top:4px;">以变现为核心的 AI 内容智能体 · 做可以变现的内容。</p>
+            </div>
+          </div>
+          <div class="profile-mini-feed" style="margin-top:14px;">
+            <img src="./assets/site-original/still-city-original.png" alt="原网站作品 1" />
+            <img src="./assets/site-original/lipstick-reference-poster.jpg" alt="原网站作品 2" />
+            <img src="./assets/site-original/work-02.png" alt="原网站作品 3" />
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="social-card" style="padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <strong style="font-size:15.5px;">5 套官方银粉头像矩阵</strong>
+              <span style="font-size:12px;color:var(--ink-sub);">零纯黑 · 圆形/圆角通用</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center;">
+              <div>
+                <div style="aspect-ratio:1;border-radius:50%;background:url('./assets/shore-day.jpg') center/cover;display:grid;place-items:center;"><img src="./assets/official/m-chrome-light.webp" alt="日潮镜银" style="width:60%;" /></div>
+                <span style="display:block;font-size:11px;margin-top:6px;color:var(--ink-sub);">日潮镜银</span>
+              </div>
+              <div>
+                <div style="aspect-ratio:1;border-radius:50%;background:url('./assets/shore-night.jpg') center/cover;display:grid;place-items:center;"><img src="./assets/official/m-chrome-dark.webp" alt="夜潮镜银" style="width:60%;" /></div>
+                <span style="display:block;font-size:11px;margin-top:6px;color:var(--ink-sub);">夜潮镜银</span>
+              </div>
+              <div>
+                <div style="aspect-ratio:1;border-radius:50%;background:url('./assets/f30-tide.jpg') center/cover;display:grid;place-items:center;"><img src="./assets/official/wordmark-cyber-dark.svg" alt="潮线赛博字标" style="width:82%;" /></div>
+                <span style="display:block;font-size:11px;margin-top:6px;color:var(--ink-sub);">潮线赛博</span>
+              </div>
+              <div>
+                <div style="aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#F7B8D6,#EA81B3 58%,#B8447C);display:grid;place-items:center;"><img src="./assets/official/m-white.svg" alt="亮玫极简" style="width:54%;" /></div>
+                <span style="display:block;font-size:11px;margin-top:6px;color:var(--ink-sub);">亮玫极简</span>
+              </div>
+              <div>
+                <div style="aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#FFFFFF,#EBECF1);border:1px solid var(--rule);display:grid;place-items:center;"><img src="./assets/official/wordmark-pink-silver.svg" alt="冷白银粉" style="width:76%;" /></div>
+                <span style="display:block;font-size:11px;margin-top:6px;color:var(--ink-sub);">冷白银粉</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-card" style="padding:20px;">
+            <strong style="font-size:15.5px;display:block;margin-bottom:12px;">微信 / X 链接转发卡片（1200 × 630）</strong>
+            <div class="og-share-preview chrome bw-2">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <img src="./assets/official/wordmark-pink-silver-dark.svg" alt="miraduo" style="height:18px;width:auto;" />
+                <span style="font-size:11px;opacity:0.85;">AI CONTENT AGENT</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;">
+                <div>
+                  <div style="font-size:22px;font-weight:600;line-height:1.25;">做可以变现的内容。</div>
+                  <div style="font-size:12px;opacity:0.85;margin-top:4px;">粉沙滩 × 银色未来感 · 从分镜到商业成片</div>
+                </div>
+                <img src="./assets/official/m-chrome-dark.webp" alt="镜银 m" style="height:48px;width:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.45));" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" style="margin-top:0;">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img src="./assets/official/wordmark-pink-silver.svg" alt="miraduo" class="footer-wm-light" style="height:24px;width:auto;" />
+          <img src="./assets/official/wordmark-pink-silver-dark.svg" alt="miraduo" class="footer-wm-dark" style="height:24px;width:auto;" />
+          <p style="font-size:13.5px;color:var(--ink-sub);margin-top:14px;max-width:300px;line-height:1.7;">
+            粉沙滩 × 银色未来感 · 银粉一体化品牌识别与 VI 体系。
+          </p>
+        </div>
+        <div>
+          <h4>页面导航</h4>
+          <ul>
+            <li><a href="#logo-system">01 Logo 体系</a></li>
+            <li><a href="#vi-system">02 完整 VI 体系</a></li>
+            <li><a href="./index.html">返回旗舰官网</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>视觉规范</h4>
+          <ul>
+            <li>原版轮廓与镂空锁定</li>
+            <li>全站统一无衬线字体</li>
+            <li>100% 匹配网站既有原图</li>
+          </ul>
+        </div>
+        <div>
+          <h4>版本信息</h4>
+          <ul>
+            <li>miraduo VI v4.6（银粉统一版）</li>
+            <li>支持日潮浅 / 夜潮深双外观</li>
+            <li>© 2026 miraduo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="giant-f29-footer" aria-hidden="true">
+        <img src="./assets/official/wordmark-cyber-light.svg" alt="miraduo 粉银赛博展示字标" class="giant-f29-img footer-wm-light" />
+        <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo 夜潮粉银赛博展示字标" class="giant-f29-img footer-wm-dark" />
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./cyber-logo-3d.js"></script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const topBar = document.getElementById('top-chrome-bar');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+      }
+
+      // Theme switch
+      const themeBtns = document.querySelectorAll('[data-set-theme]');
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeBtns.forEach(b => b.classList.toggle('is-active', b.dataset.setTheme === theme));
+        updateTopBar();
+        showToast(theme === 'dark' ? '已切换：夜潮镜银深色外观' : '已切换：日潮粉沙浅色外观');
+      }
+      themeBtns.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.setTheme)));
+
+      function updateTopBar() {
+        const scrolled = window.scrollY > 80;
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        topBar.setAttribute('data-bar-light', isDark ? 'false' : 'true');
+        topBar.classList.toggle('is-scrolled', scrolled);
+      }
+      window.addEventListener('scroll', updateTopBar, { passive: true });
+      updateTopBar();
+
+      // Interactive Logo Backdrop Lab
+      const bdConfigs = {
+        'shore-day': { bg: "url('./assets/shore-day.jpg')", wm: './assets/official/wordmark-pink-silver.svg', m: './assets/official/m-chrome-light.webp', color: '#241926', text: '当前底图：日潮粉沙滩 · 推荐浅底银粉矢量 / 3D 粉银标' },
+        'f30-tide': { bg: "url('./assets/f30-tide.jpg')", wm: './assets/official/wordmark-cyber-dark.svg', m: './assets/official/m-cyber-dark.svg', color: '#241926', text: '当前底图：F30 粉浪潮线 · 推荐粉银赛博棱角主标' },
+        'shore-night': { bg: "url('./assets/shore-night.jpg')", wm: './assets/official/wordmark-cyber-dark.svg', m: './assets/official/m-cyber-dark.svg', color: '#FFFFFF', text: '当前底图：夜潮水银 · 推荐夜潮粉银赛博金属标' },
+        'hero-cinema': { bg: "url('./assets/site-original/still-dusk-original.png')", wm: './assets/official/wordmark-cyber-dark.svg', m: './assets/official/m-cyber-dark.svg', color: '#FFFFFF', text: '当前底图：原网站暮色封面原图 · 推荐粉银赛博标或纯白水印' },
+        'paper': { bg: 'linear-gradient(145deg, #FFFFFF, #F7F1F6)', wm: './assets/official/wordmark-pink-silver.svg', m: './assets/official/m-chrome-light.webp', color: '#241926', text: '当前底图：极净冷白底 · 推荐浅底银粉矢量标（无纯黑）' },
+        'night-solid': { bg: 'linear-gradient(145deg, #0D0B12, #1D1524)', wm: './assets/official/wordmark-pink-silver-dark.svg', m: './assets/official/m-chrome-dark.webp', color: '#FFFFFF', text: '当前底图：夜潮深黑底 · 推荐夜潮冰银粉光矢量标' }
+      };
+      const bdPreview = document.getElementById('bd-preview');
+      const bdWm = document.getElementById('bd-wordmark');
+      const bdM = document.getElementById('bd-m');
+      const bdCap = document.getElementById('bd-caption');
+      document.querySelectorAll('[data-bd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-bd]').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const cfg = bdConfigs[btn.dataset.bd];
+          bdPreview.style.backgroundImage = cfg.bg;
+          bdWm.src = cfg.wm;
+          bdM.src = cfg.m;
+          bdCap.style.color = cfg.color;
+          bdCap.textContent = cfg.text;
+        });
+      });
+
+      const guideBtn = document.getElementById('toggle-guide');
+      const guideBox = document.getElementById('bd-guide-box');
+      guideBtn.addEventListener('click', () => {
+        const on = guideBox.classList.toggle('show-guide');
+        guideBtn.textContent = on ? '隐藏 1/4 净空标尺' : '显示 1/4 净空标尺';
+      });
+
+      // Profile banner switch
+      const pfBanner = document.getElementById('vi-pf-banner');
+      const pfMap = { 'shore-day': './assets/shore-day.jpg', 'f30-tide': './assets/f30-tide.jpg', 'shore-night': './assets/shore-night.jpg' };
+      document.querySelectorAll('[data-pf-bg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-pf-bg]').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          pfBanner.style.backgroundImage = `url('${pfMap[btn.dataset.pfBg]}')`;
+        });
+      });
+
+      // Copy color hex
+      document.querySelectorAll('[data-copy]').forEach(card => {
+        card.addEventListener('click', () => {
+          const hex = card.dataset.copy;
+          if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+          showToast(`已复制色值：${hex}`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

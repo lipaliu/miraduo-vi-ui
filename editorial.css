@@ -1,0 +1,881 @@
+/* ==========================================================================
+   miraduo · Official Flagship Homepage v18 (Final Locked Edition)
+   黄金配比：
+     - 70% 重工电镀铬银 × YG 曜石舞台深黑（厚重金属体量，沉稳压舱不飘）
+     - 26% 原版 F30 饱满娱乐玫瑰粉（专司 Bento 主色块卡与品牌温度，绝不做粉银半切按键）
+     -  4% 冰钻渐变蓝 Ice-Diamond Blue（严格只给核心「生成/开始」主转化按键与 1px 微光星点）
+   ========================================================================== */
+
+/* ========== 匹配 Saira 方硬几何骨骼的中文展示大字字库 ========== */
+/* 1. 阿里妈妈数黑体（默认首选：方硬几何外框 + 利落平切笔端 + 45° 机械微折角，与 Saira 骨骼 1:1 契合！） */
+@font-face {
+  font-family: 'Alimama ShuHeiTi';
+  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2') format('woff2'),
+       url('https://unpkg.com/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* 2. 得意黑 Smiley Sans（直连 WOFF2：窄长硬朗几何 + 6° 前倾速度角，呼应 MONETIZE 斜体） */
+@font-face {
+  font-family: 'SmileySansCustom';
+  src: url('https://cdn.jsdelivr.net/npm/font-smiley-sans@1.0.0/SmileySans-Oblique.otf.woff2') format('woff2'),
+       url('https://unpkg.com/font-smiley-sans@1.0.0/SmileySans-Oblique.otf.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --f-display: 'Saira', 'Futura', 'Avenir Next', -apple-system, sans-serif;
+  /* 中文展示大标题专用：英文/数字优先走 Saira，汉字走方硬几何「阿里妈妈数黑体」！ */
+  --f-cn-display: 'Saira', 'Alimama ShuHeiTi', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --f-cn: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+
+  /* ========== 1. 重工电镀铬银 & 曜石舞台压舱主场（70%） ========== */
+  --heavy-silver-canvas:
+    radial-gradient(60% 50% at 85% 12%, rgba(255, 255, 255, 0.62) 0%, transparent 56%),
+    linear-gradient(
+      132deg,
+      #8D99AD 0%,
+      #BCC7D8 18%,
+      #E4ECF6 34%,
+      #7F8C9F 52%,
+      #C8D3E3 72%,
+      #6E7B90 90%,
+      #9BA7BA 100%
+    );
+
+  --stage-obsidian-canvas:
+    linear-gradient(160deg, #06070C 0%, #0E111A 50%, #080A10 100%);
+
+  --heavy-silver-card:
+    linear-gradient(
+      142deg,
+      #F4F8FE 0%,
+      #CED8E7 32%,
+      #9CA8BC 68%,
+      #E0E8F4 100%
+    );
+
+  --heavy-gunmetal-card:
+    radial-gradient(85% 75% at 92% 8%, rgba(226, 236, 250, 0.20) 0%, transparent 56%),
+    linear-gradient(145deg, #272D3B 0%, #10131B 54%, #1C212D 100%);
+
+  --heavy-chrome-ring: conic-gradient(
+    from 128deg,
+    #FFFFFF 0%, #B4C0D3 10%, #202634 20%, #FFFFFF 28%,
+    #CED8E8 42%, #1B202C 54%, #FFFFFF 64%, #9BA8BC 78%, #202634 89%, #FFFFFF 100%
+  );
+
+  /* ========== 2. 高科技冷调「冰晶钛粉 × 液态铂银」大尺度金属折面板（告别暖俗化妆品粉！） ========== */
+  /* 左段冷调冰莓阳极氧化粉 -> 中段炽白金属反光脊 -> 右段冷冽液态铂银（仅用于大号 Bento 主卡与巨型铭牌，严禁用于小按钮！） */
+  --rose-pink-grad:
+    linear-gradient(
+      118deg,
+      #F6D0EB 0%,
+      #E594CA 28%,
+      #F4C8E5 44%,
+      #FFFFFF 53%,
+      #DCE6F5 68%,
+      #AAB8CE 86%,
+      #F0F6FF 100%
+    );
+
+  --pink-silver-monolith:
+    linear-gradient(
+      112deg,
+      #F6CEEA 0%,
+      #E288C3 30%,
+      #F5CAE7 46%,
+      #FFFFFF 55%,
+      #D6E0EE 70%,
+      #9AA8BE 86%,
+      #F2F7FF 100%
+    );
+
+  /* 小徽章也转为冷调冰晶粉，去暖俗气 */
+  --rose-pink-badge:
+    linear-gradient(128deg, #FADBF2 0%, #E694CB 52%, #C96EB0 100%);
+
+  /* ========== 3. 官方定稿「冰钻渐变蓝 Ice-Diamond Blue」（4% 精准核心提亮） ========== */
+  --ice-blue-btn:
+    radial-gradient(92% 135% at 86% 14%, #FFFFFF 0%, rgba(214, 246, 255, 0.78) 28%, transparent 62%),
+    linear-gradient(124deg, #E4F8FF 0%, #7CE0FF 42%, #3594FF 82%, #A8EEFF 100%);
+  --ice-blue-ink: #061326;
+  --ice-dot: #78DCFF;
+  --ice-glow: rgba(74, 188, 255, 0.52);
+  --ice-soft: rgba(74, 188, 255, 0.18);
+
+  --rose-bright: #F5A8DC;
+  --ink: #0E1017;
+  --ink-2: #2E3444;
+  --ink-mute: #4A5366;
+
+  --gap-x: 16px;
+  --gap-y: 16px;
+  --gap-y-lg: 24px;
+  --r-bento: 28px;
+  --r-btn: 18px;
+
+  --s-xl: 60px;
+  --section: 128px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 切换中文核心展示字体试看模式 */
+[data-cn-font="smiley"]  { --f-cn-display: 'Saira', 'SmileySansCustom', 'Noto Sans SC', sans-serif; }
+[data-cn-font="zcool"]   { --f-cn-display: 'Saira', 'ZCOOL QingKe HuangYou', 'Noto Sans SC', sans-serif; }
+[data-cn-font="heavy900"]{ --f-cn-display: 'Saira', 'Noto Sans SC', sans-serif; }
+
+@media (max-width: 1200px) { :root { --s-xl: 36px; --section: 104px; --r-bento: 24px; } }
+@media (max-width: 780px)  { :root { --s-xl: 20px; --section: 80px; --r-bento: 22px; } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body { font-family: var(--f-cn); background: #080A10; color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img, video { display: block; max-width: 100%; }
+
+.wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--s-xl); position: relative; z-index: 2; }
+
+/* ==========================================================================
+   核心重金属与光学细节
+   ========================================================================== */
+.silver-edge { position: relative; }
+.silver-edge::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: var(--ebw, 2.2px);
+  background: var(--heavy-chrome-ring);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; z-index: 4;
+}
+
+.sand-pink-surface {
+  position: relative;
+  background: var(--rose-pink-grad);
+  color: #0D1018;
+  box-shadow:
+    0 26px 56px rgba(10, 14, 24, 0.34),
+    inset 0 2px 1px #FFFFFF,
+    inset 0 -2px 5px rgba(52, 66, 92, 0.28);
+}
+.sand-pink-surface > * { position: relative; z-index: 2; }
+
+/* 利落金属刀锋分割线 */
+.flare-divider {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #141822 0%,
+    #68768C 22%,
+    #FFFFFF 50%,
+    #68768C 78%,
+    #141822 100%
+  );
+  z-index: 6;
+}
+
+.star-spark {
+  display: inline-block;
+  font-style: normal;
+  line-height: 1;
+  animation: sparkPulse 3.2s ease-in-out infinite;
+}
+@keyframes sparkPulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+/* 眉标 + 1.5px 冰钻引光细线 */
+.eyebrow-row { display: inline-flex; align-items: center; gap: 14px; }
+.eyebrow-beam {
+  width: 58px; height: 1.5px;
+  background: linear-gradient(90deg, var(--ice-dot), rgba(255, 155, 196, 0.45), transparent);
+  position: relative;
+}
+.eyebrow-beam::before {
+  content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 4.5px; height: 4.5px; border-radius: 50%;
+  background: var(--ice-dot); box-shadow: 0 0 8px var(--ice-glow);
+}
+
+.mercury-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 15px; border-radius: 999px;
+  background: linear-gradient(135deg, #191E2A 0%, #2B3244 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 8px 20px rgba(8, 10, 16, 0.28), inset 0 1px 0 rgba(255,255,255,0.35);
+  font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #F0F5FC;
+}
+.mercury-eyebrow i {
+  width: 7.5px; height: 7.5px; border-radius: 50%;
+  background: var(--ice-dot);
+  box-shadow: 0 0 8px var(--ice-glow);
+}
+
+/* ==========================================================================
+   核心按钮系统（彻底废弃半粉半银按键！只保留「冰钻渐变蓝主转化键」与「重铬钢银副键」）
+   ========================================================================== */
+@keyframes sheenSweep {
+  0%   { transform: translateX(-140%) skewX(-24deg); }
+  38%, 100% { transform: translateX(260%) skewX(-24deg); }
+}
+
+/* 核心转化主按键：冰钻渐变蓝（每屏仅限 1 颗最核心的生成/开始入口！） */
+.btn-ice-diamond {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 56px; padding: 0 32px;
+  border-radius: var(--r-btn);
+  background: var(--ice-blue-btn);
+  color: var(--ice-blue-ink);
+  font-size: 16px; font-weight: 700; letter-spacing: 0.02em;
+  box-shadow:
+    0 0 30px var(--ice-glow),
+    0 16px 38px rgba(6, 10, 22, 0.48),
+    inset 0 2px 1.5px #FFFFFF,
+    inset 0 -2px 4px rgba(14, 52, 112, 0.25);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), filter 0.28s;
+}
+.btn-ice-diamond::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0; left: 0; width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.76), transparent);
+  transform: translateX(-140%) skewX(-24deg);
+  animation: sheenSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none; z-index: 1;
+}
+.btn-ice-diamond:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.05);
+  box-shadow:
+    0 0 42px var(--ice-glow),
+    0 20px 44px rgba(6, 10, 22, 0.56),
+    inset 0 2px 2px #FFFFFF;
+}
+.btn-ice-diamond > * { position: relative; z-index: 2; }
+
+/* 紧凑版冰钻渐变蓝按键（用于顶栏与 Bento 主卡内唯一生成入口） */
+.btn-ice-sm {
+  height: 42px; padding: 0 20px; border-radius: 14px; font-size: 13.5px; gap: 7px;
+  box-shadow:
+    0 0 22px var(--ice-glow),
+    0 10px 24px rgba(6, 10, 22, 0.36),
+    inset 0 1.5px 1px #FFFFFF;
+}
+
+/* 冷调高亮冰晶科技粉主按钮（提亮粉度，与首屏高亮粉银棱主标题呼应） */
+.btn-cyber-pink {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 56px; padding: 0 32px;
+  border-radius: var(--r-btn);
+  background:
+    radial-gradient(90% 130% at 88% 14%, #FFFFFF 0%, rgba(255, 226, 248, 0.72) 26%, transparent 60%),
+    linear-gradient(124deg, #FFDDF5 0%, #FF7AD0 44%, #EA3FA8 84%, #FFAEE4 100%);
+  color: #160412;
+  font-size: 16px; font-weight: 700; letter-spacing: 0.02em;
+  box-shadow:
+    0 0 32px rgba(255, 96, 196, 0.52),
+    0 16px 38px rgba(6, 10, 22, 0.48),
+    inset 0 2px 1.5px #FFFFFF,
+    inset 0 -2px 4px rgba(102, 16, 74, 0.28);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), filter 0.28s;
+}
+.btn-cyber-pink::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0; left: 0; width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.76), transparent);
+  transform: translateX(-140%) skewX(-24deg);
+  animation: sheenSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none; z-index: 1;
+}
+.btn-cyber-pink:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.05);
+  box-shadow:
+    0 0 42px rgba(232, 112, 192, 0.62),
+    0 20px 44px rgba(6, 10, 22, 0.56),
+    inset 0 2px 2px #FFFFFF;
+}
+.btn-cyber-pink > * { position: relative; z-index: 2; }
+
+/* 重铬钢银副按钮 */
+.btn-mercury {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 56px; padding: 0 28px; border-radius: var(--r-btn);
+  background: linear-gradient(142deg, #F0F5FC 0%, #B8C4D6 52%, #8895AA 100%);
+  color: #0D1017; font-size: 15px; font-weight: 700;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38), inset 0 2px 0 #FFFFFF, inset 0 -2px 3px rgba(28,34,48,0.35);
+  transition: transform 0.22s var(--ease), filter 0.22s;
+}
+.btn-mercury:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+/* ---------------- Header（Apple 灵动岛 × OPPO ColorOS 流体云居中悬浮胶囊） ---------------- */
+@keyframes eqWave {
+  0%, 100% { transform: scaleY(0.42); }
+  50%      { transform: scaleY(1); }
+}
+@keyframes cloudAurora {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+.hd {
+  position: fixed; top: 16px; left: 0; right: 0; z-index: 60;
+  display: flex; justify-content: center; padding: 0 16px;
+  pointer-events: none;
+  transition: top 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.hd.is-shrunk { top: 10px; }
+
+.fluid-island {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 58px;
+  padding: 6px 6px 6px 20px;
+  border-radius: 999px;
+  /* OLED 纯净极黑液态玻璃底核（去掉杂色极光雾，干净深邃） */
+  background:
+    linear-gradient(135deg, rgba(8, 10, 15, 0.90) 0%, rgba(18, 22, 32, 0.86) 50%, rgba(7, 9, 14, 0.92) 100%);
+  backdrop-filter: blur(30px) saturate(185%);
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.58),
+    0 4px 16px rgba(0, 0, 0, 0.35),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.46),
+    inset 0 -1px 2px rgba(120, 216, 255, 0.18);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    height 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    padding 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.4s var(--ease);
+}
+.fluid-island:hover {
+  transform: scale(1.016);
+  box-shadow:
+    0 24px 58px rgba(0, 0, 0, 0.66),
+    0 0 28px rgba(106, 214, 255, 0.18),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.62);
+}
+.hd.is-shrunk .fluid-island {
+  height: 54px;
+  padding: 5px 5px 5px 18px;
+}
+
+.hd-logo { display: inline-flex; align-items: center; flex-shrink: 0; margin-right: 2px; }
+.hd-logo img { height: 26px; width: auto; filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55)); }
+
+/* 岛内微分隔丝线 */
+.island-sep {
+  width: 1px; height: 20px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.24), transparent);
+  flex-shrink: 0;
+}
+
+/* OPPO ColorOS 流体云实时感知胶囊（微缩圆窗 + 流体声波条 + 动态流转状态） */
+.fluid-cloud-capsule {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 38px; padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+  cursor: pointer;
+  transition: background 0.25s var(--ease), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fluid-cloud-capsule:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.03);
+}
+.cloud-orb {
+  width: 28px; height: 28px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 10px var(--ice-glow);
+}
+.cloud-orb img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.28s; }
+.cloud-wave {
+  display: inline-flex; align-items: center; gap: 2px; height: 13px;
+}
+.cloud-wave span {
+  width: 2.2px; height: 100%; border-radius: 2px;
+  background: linear-gradient(180deg, var(--ice-dot), var(--rose-bright));
+  transform-origin: center;
+  animation: eqWave 1.2s ease-in-out infinite;
+}
+.cloud-wave span:nth-child(2) { animation-delay: 0.22s; height: 100%; }
+.cloud-wave span:nth-child(1) { animation-delay: 0s;    height: 75%; }
+.cloud-wave span:nth-child(3) { animation-delay: 0.44s; height: 85%; }
+.cloud-status {
+  font-size: 11.5px; font-weight: 600; color: #EEF4FC; letter-spacing: 0.03em; white-space: nowrap;
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+/* 流体水滴滑动导航栏 */
+.hd-nav {
+  position: relative;
+  display: flex; align-items: center; gap: 2px;
+  padding: 3px; border-radius: 999px;
+}
+.nav-glider {
+  position: absolute; top: 3px; bottom: 3px; left: 0; width: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(124,224,255,0.12));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 12px rgba(0,0,0,0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.25s;
+}
+.hd-nav a {
+  position: relative; z-index: 2;
+  font-family: var(--f-display); font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 13px; border-radius: 999px; color: #CFD8E8; transition: color 0.2s;
+}
+.hd-nav a:hover, .hd-nav a.is-cur { color: #FFFFFF; }
+
+/* 灵动岛右侧同心圆嵌套的冰钻渐变蓝全圆胶囊按钮（与外岛 58px 保持 6px 均匀流体间隙！） */
+.btn-island-cta {
+  height: 46px; padding: 0 22px; border-radius: 999px; font-size: 13.5px; gap: 7px; flex-shrink: 0;
+  box-shadow:
+    0 0 24px var(--ice-glow),
+    0 8px 20px rgba(6, 10, 22, 0.42),
+    inset 0 1.5px 1px #FFFFFF;
+}
+.hd.is-shrunk .btn-island-cta { height: 44px; padding: 0 20px; }
+
+/* ---------------- HERO（100% 纯净原站真人视频直出 · 零竖条纹 · 零淡粉雾滤镜！） ---------------- */
+.hero { position: relative; height: 100vh; min-height: 680px; overflow: hidden; background: #07080D; }
+.hero-media, .hero-media > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-media video { object-fit: cover; transition: opacity 0.9s var(--ease); }
+.hero-media .is-off { opacity: 0; }
+.hero-scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 8, 12, 0.78) 0%, rgba(7, 8, 12, 0.22) 55%, rgba(7, 8, 12, 0.06) 100%),
+    linear-gradient(180deg, rgba(7, 8, 12, 0.36) 0%, rgba(7, 8, 12, 0) 36%, rgba(7, 8, 12, 0.86) 100%);
+}
+.hero-in { position: absolute; inset: auto 0 0; padding-bottom: 52px; z-index: 3; }
+.hero-in .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.hero-copy { max-width: 880px; }
+/* 纯矢量锋利几何中文巨标（零丑描边！对标 VIBE. CREATE. MONETIZE. 与 CORE SERVICES 的利落切口） */
+.hero-h1 {
+  margin-top: 22px;
+  font-family: var(--f-cn-display);
+  font-size: clamp(46px, 6.2vw, 92px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.72));
+  transition: opacity 0.36s var(--ease), transform 0.36s var(--ease);
+}
+.hero-h1 .h1-silver {
+  background: linear-gradient(180deg, #FFFFFF 15%, #DCE6F5 68%, #A2B0C6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-h1 .h1-pink {
+  background: linear-gradient(120deg, #FFE4F8 0%, #FF7ED2 48%, #FFFFFF 64%, #FF64C6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 临时中文字体直观试字胶囊（选定后即可收起） */
+.cn-font-picker {
+  margin-top: 18px;
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 5px 8px; border-radius: 999px;
+  background: rgba(10, 13, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.cn-font-picker span {
+  font-size: 11px; font-weight: 600; color: #9BA8BE; padding: 0 6px; letter-spacing: 0.05em;
+}
+.cn-font-btn {
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #D8E2F2;
+  transition: all 0.2s var(--ease);
+}
+.cn-font-btn:hover { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+.cn-font-btn.is-active {
+  background: #FFFFFF; color: #0B0E16; font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+.hero-tag { margin-top: 18px; font-family: var(--f-display); font-size: clamp(15px, 1.4vw, 21px); font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #E2EAF6; }
+.hero-tag em {
+  font-style: italic; color: var(--ice-dot); font-weight: 700;
+  text-shadow: 0 0 22px var(--ice-glow);
+}
+.hero-cta { margin-top: 34px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+.hero-bg-ctrl { flex-shrink: 0; text-align: right; }
+.hero-bento-card {
+  width: 286px; padding: 22px 24px; margin-bottom: 18px; text-align: left;
+  border-radius: var(--r-bento);
+  background: linear-gradient(145deg, rgba(28, 34, 46, 0.92) 0%, rgba(10, 13, 20, 0.95) 68%, rgba(18, 22, 32, 0.94) 100%);
+  backdrop-filter: blur(24px) saturate(165%); -webkit-backdrop-filter: blur(24px) saturate(165%);
+  color: #F4F7FC;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), inset 0 1.5px 0 rgba(255,255,255,0.45);
+}
+.hero-bento-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hero-bento-card .k { font-family: var(--f-display); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #A8B4C8; }
+/* 右侧小徽章用玫瑰粉呼应主场，把首屏蓝色焦点 100% 集中给左侧主 CTA 与顶栏！ */
+.rose-mini-pill {
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--rose-pink-badge); color: #140A11;
+  font-family: var(--f-display); font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  box-shadow: 0 0 12px rgba(238, 130, 174, 0.42);
+}
+.hero-bento-card .n {
+  font-family: var(--f-display); font-size: 64px; font-weight: 700; line-height: 1; margin-top: 8px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCE6F5 48%, #8290A6 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-bento-card .d { margin-top: 8px; font-size: 13px; font-weight: 500; color: #C8D2E2; line-height: 1.55; }
+.hero-bento-card .line { margin-top: 14px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.14); overflow: visible; position: relative; }
+.hero-bento-card .line span {
+  display: block; height: 100%; width: 0; border-radius: 4px; position: relative;
+  background: linear-gradient(90deg, #F28AB4 0%, #FFFFFF 68%, var(--ice-dot) 100%);
+  transition: width 6.8s linear;
+}
+.hero-bento-card .line span::after {
+  content: ''; position: absolute; right: -3px; top: 50%; transform: translateY(-50%);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ice-dot); box-shadow: 0 0 10px #FFFFFF, 0 0 16px var(--ice-glow);
+}
+.hero-bento-card .line span.run { width: 100%; }
+
+.hero-bg-label { font-size: 12px; color: rgba(232,238,248,0.86); letter-spacing: 0.06em; }
+.hero-bg-label b { font-family: var(--f-display); color: var(--ice-dot); font-weight: 700; margin-right: 8px; }
+.hero-bars { margin-top: 10px; display: flex; gap: 8px; justify-content: flex-end; }
+.hero-bars button { width: 16px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.36); transition: width 0.35s var(--ease), background 0.35s; }
+.hero-bars button.is-active { width: 46px; background: linear-gradient(90deg, #F28AB4, #FFFFFF, var(--ice-dot)); }
+
+/* ==========================================================================
+   交替重金属场域：重工拉丝钢银装甲区 ↔ 曜石娱乐追光舞台区
+   ========================================================================== */
+.sec-heavy-silver {
+  background: var(--heavy-silver-canvas);
+  padding: var(--section) 0;
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.sec-stage-dark {
+  background: var(--stage-obsidian-canvas);
+  padding: var(--section) 0;
+  position: relative;
+  overflow: hidden;
+  color: #F4F7FC;
+}
+
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 48px; }
+.big-ttl {
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(48px, 5.4vw, 84px); line-height: 0.98; letter-spacing: -0.01em; margin-top: 14px;
+}
+.sec-heavy-silver .big-ttl { color: #0B0D14; text-shadow: 0 1px 0 rgba(255,255,255,0.48); }
+.sec-heavy-silver .big-ttl em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(128deg, #9B367E 0%, #C85BA8 55%, #2B78E4 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sec-heavy-silver .sec-desc { max-width: 440px; font-size: 15.5px; font-weight: 500; line-height: 1.75; color: #1E2432; }
+
+.sec-stage-dark .big-ttl {
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCE5F2 50%, #8A97AC 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sec-stage-dark .big-ttl em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(135deg, #FAD6EE 0%, #E58EC8 54%, #FFFFFF 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sec-stage-dark .sec-desc { max-width: 440px; font-size: 15.5px; line-height: 1.75; color: #AEB9CD; }
+
+/* Apple Bento Grid */
+.bento-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--gap-x);
+  row-gap: var(--gap-y);
+}
+.bento-4.gap-tall { row-gap: var(--gap-y-lg); }
+
+.bento-card {
+  border-radius: var(--r-bento);
+  padding: 32px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.bento-card:hover { transform: translateY(-3px); }
+.span-2x2 { grid-column: span 2; grid-row: span 2; min-height: 448px; }
+.span-2x1 { grid-column: span 2; min-height: 216px; }
+.span-1x1 { grid-column: span 1; min-height: 216px; }
+
+.bc-silver {
+  background: var(--heavy-silver-card);
+  color: #0D1017;
+  box-shadow:
+    0 22px 48px rgba(12, 16, 26, 0.28),
+    inset 0 2px 0 #FFFFFF,
+    inset 0 -2px 5px rgba(42, 52, 70, 0.32);
+}
+.bc-titanium {
+  background: var(--heavy-gunmetal-card);
+  color: #F4F7FC;
+  box-shadow:
+    0 24px 54px rgba(6, 8, 14, 0.48),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
+}
+.bc-titanium .corner-reticle {
+  position: absolute; top: 20px; right: 24px;
+  font-family: var(--f-display); font-size: 13px; font-weight: 400; color: var(--ice-dot);
+  text-shadow: 0 0 8px var(--ice-glow); opacity: 0.85;
+}
+
+.bc-kicker { font-family: var(--f-display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.78; }
+.bc-big-num { font-family: var(--f-display); font-size: clamp(52px, 4.8vw, 78px); font-weight: 700; line-height: 0.96; margin-top: 12px; }
+.bc-h3 { font-family: var(--f-cn-display); font-size: clamp(24px, 2.2vw, 34px); font-weight: 800; line-height: 1.24; letter-spacing: 0.01em; }
+.bc-p { font-size: 15px; line-height: 1.68; opacity: 0.90; margin-top: 10px; }
+
+.optic-trace {
+  margin-top: 16px; height: 1.8px; width: 100%;
+  background: linear-gradient(90deg, var(--ice-dot) 0%, rgba(255,155,196,0.55) 45%, rgba(255,255,255,0.10) 100%);
+  position: relative;
+}
+.optic-trace::before {
+  content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 6.5px; height: 6.5px; border-radius: 50%;
+  background: var(--ice-dot); box-shadow: 0 0 10px var(--ice-glow);
+}
+
+/* Services 媒体卡 */
+.svc-media-card { padding: 0; min-height: 464px; background: #10131B; color: #FFFFFF; box-shadow: 0 26px 56px rgba(0,0,0,0.52); }
+.svc-media-card video, .svc-media-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.svc-media-card:hover video, .svc-media-card:hover img { transform: scale(1.04); }
+.svc-media-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,18,0.34) 0%, transparent 40%, rgba(10,12,18,0.90) 100%); }
+.svc-media-in { position: relative; z-index: 2; height: 100%; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; color: #FFFFFF; }
+.mercury-tag {
+  display: inline-block; align-self: flex-start; padding: 5px 13px; border-radius: 999px;
+  background: linear-gradient(135deg, #F4F7FC, #C6D1E2);
+  font-family: var(--f-display); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0D1017;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.32), inset 0 1px 0 #FFFFFF;
+}
+
+.stage-metal-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 13px; border-radius: 999px;
+  background: #141822; color: #F5F8FF;
+  border: 1px solid rgba(255,255,255,0.42);
+  font-family: var(--f-display); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(16, 18, 28, 0.28);
+}
+.stage-metal-pill i {
+  width: 6.5px; height: 6.5px; border-radius: 50%;
+  background: var(--ice-dot); box-shadow: 0 0 8px var(--ice-glow);
+}
+
+.svc-link-pill {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  margin-top: 18px; padding: 10px 20px; border-radius: 14px;
+  background: #11141D; color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.38);
+  font-family: var(--f-display); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+  transition: transform 0.2s, background 0.2s;
+}
+.svc-link-pill:hover { transform: translateY(-1px); background: #1E2434; }
+
+/* ---------------- 03 STATEMENT（纯净深黑舞台 × 巨型粉银过渡铭牌，彻底去除脏粉雾与噪点！） ---------------- */
+.sec-statement-tide {
+  position: relative; overflow: hidden; padding: 136px 0; text-align: center;
+  background: linear-gradient(180deg, #07090E 0%, #0E121B 50%, #07090E 100%);
+  color: #FFFFFF;
+}
+.st-ttl {
+  position: relative; z-index: 2;
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(54px, 7.2vw, 116px); line-height: 1.02;
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCE5F2 46%, #7E8CA2 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 14px 34px rgba(0,0,0,0.55));
+}
+.st-ttl em {
+  position: relative;
+  font-style: italic; display: inline-block; margin-top: 12px; padding: 2px 32px; border-radius: 22px;
+  background: var(--pink-silver-monolith);
+  -webkit-background-clip: border-box; -webkit-text-fill-color: #140A11; color: #140A11;
+  box-shadow:
+    0 0 42px rgba(238, 122, 172, 0.48),
+    0 20px 48px rgba(0, 0, 0, 0.48),
+    inset 0 2px 1px #FFFFFF;
+}
+.st-sub { position: relative; z-index: 2; margin-top: 26px; font-size: 16px; font-weight: 600; letter-spacing: 0.36em; color: #CFD8E8; }
+
+/* ---------------- 04 WORKS ---------------- */
+.work-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--gap-x);
+  row-gap: var(--gap-y-lg);
+}
+.work-card {
+  background: var(--heavy-gunmetal-card);
+  border-radius: var(--r-bento);
+  padding: 16px 16px 22px;
+  display: flex; flex-direction: column;
+  color: #F4F7FC;
+  box-shadow: 0 22px 48px rgba(8, 11, 18, 0.36), inset 0 1.5px 0 rgba(255,255,255,0.34);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.work-card:hover { transform: translateY(-4px); box-shadow: 0 28px 60px rgba(8, 11, 18, 0.52), 0 0 26px var(--ice-soft); }
+.work-thumb { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; background: #181C26; }
+.work-card.land .work-thumb { aspect-ratio: 16 / 9; }
+.work-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.work-card:hover .work-thumb img { transform: scale(1.04); }
+.work-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 16px 6px 0; }
+.work-cat { font-family: var(--f-display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-bright); }
+.work-name { margin-top: 6px; font-family: var(--f-cn-display); font-size: 18.5px; font-weight: 700; line-height: 1.3; letter-spacing: 0.01em; color: #F4F7FC; }
+.work-go {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
+  background: linear-gradient(142deg, #F0F5FC, #9DA9BD); color: #0E1017; font-size: 16px; font-weight: 700;
+  box-shadow: inset 0 1.5px 0 #FFFFFF;
+  transition: all 0.24s;
+}
+.work-card:hover .work-go {
+  background: var(--ice-blue-btn); color: var(--ice-blue-ink);
+  box-shadow: 0 0 18px var(--ice-glow);
+}
+
+/* ---------------- 05 IDENTITY ---------------- */
+.id-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--gap-x);
+  row-gap: var(--gap-y);
+}
+.id-photo-card {
+  position: relative; border-radius: var(--r-bento); aspect-ratio: 4 / 3; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 32px;
+  background: #12151E;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.48);
+}
+.id-photo-card img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.id-photo-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,18,0.16) 0%, transparent 36%, rgba(10,12,18,0.86) 100%); }
+.id-photo-card .mark { position: relative; z-index: 2; width: 64%; height: auto; filter: drop-shadow(0 14px 28px rgba(0,0,0,0.65)); }
+.id-photo-card figcaption {
+  position: absolute; z-index: 2; left: 18px; top: 18px;
+  padding: 5px 13px; border-radius: 999px; background: rgba(16, 19, 27, 0.84); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.34);
+  color: #F4F7FC; font-size: 11.5px; font-weight: 700;
+}
+.id-photo-card figcaption b { font-family: var(--f-display); color: var(--ice-dot); margin-right: 6px; }
+
+.id-pink-wide {
+  grid-column: span 2;
+  border-radius: var(--r-bento);
+  padding: 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.id-chrome-side {
+  grid-column: span 1;
+  border-radius: var(--r-bento);
+  padding: 32px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.av-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.av { text-align: center; }
+.av-c {
+  width: 76px; height: 76px; border-radius: 20px; overflow: hidden; display: grid; place-items: center;
+  background-size: cover; background-position: center;
+  border: 2px solid #FFFFFF; box-shadow: 0 12px 26px rgba(14, 10, 20, 0.32);
+}
+.av-c img { width: 70%; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
+.av span { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #160C14; }
+
+/* ---------------- FOOTER（纯净 OLED 曜石舞台底，无淡粉脏雾） ---------------- */
+.ft {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #0A0C13 0%, #06070B 100%);
+  color: #F4F7FC;
+  padding: 88px 0 60px;
+}
+.ft-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+.ft-social { display: flex; gap: 10px; flex-wrap: wrap; }
+.ft-social a {
+  padding: 8px 18px; border-radius: 999px;
+  background: linear-gradient(135deg, #222836, #141822);
+  border: 1px solid rgba(255,255,255,0.28);
+  font-family: var(--f-display); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #E8EEF8; transition: all 0.2s;
+}
+.ft-social a:hover { background: var(--ice-blue-btn); color: var(--ice-blue-ink); box-shadow: 0 0 18px var(--ice-glow); }
+
+.ft-mark-stage { position: relative; display: inline-block; }
+.ft-mark-stage::before {
+  content: '✦'; position: absolute; top: -8px; right: 14%;
+  font-size: 18px; color: var(--ice-dot);
+  text-shadow: 0 0 12px #FFFFFF, 0 0 22px var(--ice-glow);
+  z-index: 3; pointer-events: none;
+}
+.ft-mark-stage::after {
+  content: '✦'; position: absolute; bottom: 4px; left: 8%;
+  font-size: 13px; color: var(--rose-bright);
+  text-shadow: 0 0 10px #FFFFFF;
+  z-index: 3; pointer-events: none;
+}
+.ft-mark {
+  width: min(440px, 48vw); height: auto; position: relative; z-index: 2;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.78));
+}
+.ft-gap { height: 108px; }
+.ft-bot {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap;
+  padding-top: 38px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.ft-label { font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose-bright); margin-bottom: 14px; }
+.ft-menu a {
+  display: block; font-family: var(--f-display); font-size: clamp(30px, 2.7vw, 44px); font-weight: 700; line-height: 1.16; letter-spacing: 0.02em; text-transform: uppercase;
+  color: #FFFFFF; transition: color 0.2s, transform 0.2s;
+}
+.ft-menu a:hover { color: var(--ice-dot); transform: translateX(4px); }
+.ft-legal { text-align: right; }
+.ft-legal nav { display: flex; gap: 24px; justify-content: flex-end; font-family: var(--f-display); font-size: 14px; font-weight: 700; text-transform: uppercase; color: #D4DCEB; }
+.ft-legal p { margin-top: 12px; font-size: 13px; color: #8A96AB; }
+
+/* Reveal */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.rv.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 1100px) { .hd-nav { display: none; } .bento-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .island-sep { display: none; }
+  .work-bento, .id-bento { grid-template-columns: 1fr 1fr; }
+  .id-pink-wide, .id-chrome-side { grid-column: span 2; }
+  .sec-head { flex-direction: column; align-items: flex-start; }
+  .hero-in .wrap { flex-direction: column; align-items: flex-start; }
+  .hero-bg-ctrl { text-align: left; }
+  .hero-bars { justify-content: flex-start; }
+  .hero-bento-card { display: none; }
+}
+@media (max-width: 600px) {
+  .bento-4, .work-bento, .id-bento { grid-template-columns: 1fr; }
+  .span-2x2, .span-2x1, .id-pink-wide, .id-chrome-side { grid-column: span 1; }
+  .ft-gap { height: 84px; }
+  .ft-legal { text-align: left; }
+  .ft-legal nav { justify-content: flex-start; }
+}

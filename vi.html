@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miraduo — Visual Identity System（重电镀铬银 × 冰晶钛粉 × 冰钻渐变蓝）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&family=Saira:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./editorial.css?v=26" />
+  <style>
+    /* ==========================================================================
+       miraduo · Visual Identity Manual (v26 Official Flagship Spec)
+       100% 同步官网：Apple 灵动岛 × ColorOS 流体云 + 70/26/4 重铬银×冰晶钛粉×冰钻蓝 + Saira × 阿里妈妈数黑体
+       ========================================================================== */
+    .vi-no {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 26px; padding: 0 11px; border-radius: 999px;
+      font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+      background: rgba(120, 220, 255, 0.14); color: var(--ice-dot);
+      border: 1px solid rgba(120, 220, 255, 0.36);
+      margin-right: 10px;
+    }
+    .sec-heavy-silver .vi-no {
+      background: #121620; color: var(--ice-dot); border-color: rgba(255,255,255,0.32);
+    }
+
+    /* Hero */
+    .vh { position: relative; height: 92vh; min-height: 680px; overflow: hidden; background: #07080D; }
+    .vh video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .vh-in { position: absolute; inset: auto 0 0; padding-bottom: 56px; z-index: 3; }
+    .vh-in .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+    .vh-ttl {
+      margin-top: 20px;
+      font-family: var(--f-display); font-weight: 800; text-transform: uppercase;
+      font-size: clamp(56px, 8.2vw, 132px); line-height: 0.94; letter-spacing: -0.01em;
+      background: linear-gradient(180deg, #FFFFFF 12%, #DCE6F5 62%, #9AA8BE 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.72));
+    }
+    .vh-ttl em {
+      font-style: italic;
+      background: linear-gradient(120deg, #FFE4F8 0%, #FF7ED2 48%, #FFFFFF 66%, #FF64C6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .vh-cn {
+      margin-top: 16px;
+      font-family: var(--f-cn-display); font-size: clamp(22px, 2.4vw, 34px); font-weight: 800;
+      color: #FFFFFF; letter-spacing: 0.02em;
+    }
+    .vh-sub {
+      margin-top: 12px; font-size: 15.5px; color: #CFD8E8; max-width: 580px; line-height: 1.75;
+    }
+    .vh-cards { display: flex; gap: 14px; flex-shrink: 0; }
+    .mini-spec {
+      width: 176px; padding: 18px; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(26, 32, 44, 0.92), rgba(10, 13, 20, 0.95));
+      backdrop-filter: blur(22px) saturate(165%); -webkit-backdrop-filter: blur(22px) saturate(165%);
+      color: #F4F7FC;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.62), inset 0 1.5px 0 rgba(255,255,255,0.42);
+    }
+    .mini-spec .k { font-family: var(--f-display); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #A8B4C8; }
+    .mini-spec .sw { margin-top: 12px; height: 48px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.32); }
+    .mini-spec .v { margin-top: 12px; font-family: var(--f-display); font-size: 20px; font-weight: 700; color: #FFFFFF; }
+    .mini-spec .v small { display: block; margin-top: 2px; font-family: var(--f-cn); font-size: 12px; font-weight: 600; color: #B8C4D8; }
+
+    /* 01 Logo */
+    .logo-stage {
+      position: relative; aspect-ratio: 21 / 8; min-height: 300px;
+      border-radius: var(--r-bento);
+      display: grid; place-items: center; overflow: hidden;
+      background:
+        radial-gradient(50% 65% at 50% 50%, rgba(229, 148, 202, 0.14), transparent 72%),
+        linear-gradient(160deg, #090B12 0%, #121723 52%, #07090E 100%);
+      box-shadow: 0 30px 68px rgba(0, 0, 0, 0.62), inset 0 1.5px 0 rgba(255,255,255,0.36);
+    }
+    .logo-stage img { width: min(740px, 70%); height: auto; filter: drop-shadow(0 24px 48px rgba(0,0,0,0.72)); }
+    .logo-stage .corner {
+      position: absolute; font-family: var(--f-display); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #9BA8BE;
+      padding: 5px 12px; border-radius: 999px; background: rgba(16, 20, 30, 0.78);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .logo-grid-4 {
+      margin-top: 20px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-x);
+    }
+    .lv-card {
+      border-radius: 24px; padding: 14px 14px 18px;
+      background: var(--heavy-gunmetal-card); color: #F4F7FC;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.42);
+    }
+    .lv-box {
+      aspect-ratio: 4 / 3; border-radius: 16px;
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .lv-box img.w { width: 66%; height: auto; position: relative; z-index: 2; }
+    .lv-box img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .lv-box.photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,10,16,0.22), rgba(8,10,16,0.58)); }
+    .lv-foot { margin-top: 14px; padding: 0 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .lv-foot b { font-family: var(--f-cn-display); font-size: 15px; font-weight: 700; color: #FFFFFF; }
+    .lv-foot span { font-size: 12px; color: #A8B4C8; }
+
+    .m-showcase {
+      margin-top: 28px; padding: 34px 36px; border-radius: var(--r-bento);
+      background: var(--heavy-gunmetal-card);
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center;
+      box-shadow: 0 24px 54px rgba(0,0,0,0.48);
+    }
+    .m-chips { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+    .m-chip-wrap { text-align: center; }
+    .m-chip {
+      width: 104px; height: 104px; border-radius: 50%;
+      display: grid; place-items: center; overflow: hidden;
+      background-size: cover; background-position: center;
+      border: 2px solid rgba(255,255,255,0.78);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.45);
+    }
+    .m-chip.sq { border-radius: 26px; }
+    .m-chip img { width: 64%; height: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4)); }
+    .m-chip-wrap span { display: block; margin-top: 8px; font-size: 12px; font-weight: 700; color: #CFD8E8; }
+
+    /* 02 Color */
+    .ratio-bar {
+      display: flex; min-height: 310px; border-radius: var(--r-bento); overflow: hidden;
+      box-shadow: 0 28px 60px rgba(10, 14, 24, 0.34);
+    }
+    .ratio-seg { padding: 30px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ratio-seg .p { font-family: var(--f-display); font-size: clamp(46px, 4.8vw, 78px); font-weight: 800; line-height: 0.96; }
+    .ratio-seg .nm { font-family: var(--f-cn-display); font-size: 18px; font-weight: 800; }
+    .ratio-seg .hx { font-family: var(--f-display); font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; margin-top: 5px; opacity: 0.88; }
+    .ratio-seg .role { font-size: 13.5px; margin-top: 10px; line-height: 1.62; font-weight: 500; opacity: 0.9; }
+
+    .token-grid {
+      margin-top: 20px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-x);
+    }
+    .tk-card {
+      border-radius: 24px; padding: 18px;
+      background: var(--heavy-silver-card); color: #0D1017;
+      box-shadow: 0 18px 40px rgba(12, 16, 26, 0.24), inset 0 2px 0 #FFFFFF;
+    }
+    .tk-sw { height: 92px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.75); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
+    .tk-meta { margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .tk-meta b { font-family: var(--f-cn-display); font-size: 16px; font-weight: 800; }
+    .tk-meta code { font-family: var(--f-display); font-size: 12px; font-weight: 700; color: #2E3648; }
+    .tk-card p { margin-top: 6px; font-size: 13px; font-weight: 500; color: #2B3242; line-height: 1.58; }
+
+    .dodont-grid {
+      margin-top: 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-x);
+    }
+    .dd-card {
+      border-radius: var(--r-bento); padding: 16px 16px 22px;
+      background: var(--heavy-gunmetal-card); color: #F4F7FC;
+      box-shadow: 0 24px 52px rgba(8, 11, 18, 0.42);
+    }
+    .dd-shot { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; }
+    .dd-shot img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 26%; }
+    .dd-shot .sc {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(7,8,12,0.80) 0%, rgba(7,8,12,0.18) 68%), linear-gradient(180deg, transparent 42%, rgba(7,8,12,0.82));
+    }
+    .dd-copy { position: absolute; left: 24px; bottom: 22px; right: 24px; z-index: 2; }
+    .dd-foot { margin-top: 16px; padding: 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .dd-badge {
+      padding: 4px 12px; border-radius: 999px;
+      font-family: var(--f-display); font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+    }
+    .dd-badge.ok { background: var(--ice-blue-btn); color: var(--ice-blue-ink); }
+    .dd-badge.ng { background: rgba(255, 78, 120, 0.22); color: #FF94B2; border: 1px solid rgba(255, 110, 148, 0.45); }
+    .dd-foot span { font-size: 13.5px; font-weight: 600; color: #DCE5F2; }
+
+    /* 03 Typography */
+    .type-bento {
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-x);
+    }
+    .type-specimen {
+      border-radius: var(--r-bento); padding: 36px;
+      background: var(--heavy-gunmetal-card); color: #F4F7FC;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 360px;
+      box-shadow: 0 26px 56px rgba(0,0,0,0.5);
+    }
+    .aa-en {
+      font-family: var(--f-display); font-size: clamp(120px, 14vw, 200px); font-weight: 800; line-height: 0.86;
+      background: linear-gradient(180deg, #FFFFFF 12%, #DCE6F5 65%, #8D9BB0 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .aa-cn {
+      font-family: var(--f-cn-display); font-size: clamp(104px, 12vw, 172px); font-weight: 800; line-height: 0.92;
+      background: linear-gradient(120deg, #FFE4F8 0%, #FF7ED2 48%, #FFFFFF 66%, #DCE6F5 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .type-foot {
+      margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    }
+    .type-foot b { font-family: var(--f-display); font-size: 16px; font-weight: 700; color: #FFFFFF; }
+    .type-foot span { font-size: 13px; color: #AEB9CD; }
+
+    .scale-box {
+      margin-top: 20px; border-radius: var(--r-bento); padding: 12px 34px;
+      background: var(--heavy-gunmetal-card);
+      box-shadow: 0 24px 54px rgba(0,0,0,0.48);
+    }
+    .sc-row {
+      display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center;
+      padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .sc-row:last-child { border-bottom: 0; }
+    .sc-k { font-family: var(--f-display); font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A8B4C8; line-height: 1.6; }
+    .sc-k em { display: block; font-style: normal; color: var(--ice-dot); margin-top: 2px; }
+
+    /* 04 Layout & Fluid Island */
+    .lay-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-x); }
+    .lay-card {
+      border-radius: var(--r-bento); padding: 22px;
+      background: var(--heavy-silver-card); color: #0D1017;
+      box-shadow: 0 22px 48px rgba(12, 16, 26, 0.28), inset 0 2px 0 #FFFFFF;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .lay-diagram {
+      aspect-ratio: 16 / 10; border-radius: 18px; padding: 16px;
+      background: linear-gradient(160deg, #090C14, #141926);
+      position: relative; overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+    .lay-card h3 { margin-top: 18px; font-family: var(--f-cn-display); font-size: 20px; font-weight: 800; }
+    .lay-card p { margin-top: 8px; font-size: 13.5px; font-weight: 500; color: #283040; line-height: 1.62; }
+
+    /* 05 Replaceable Footage */
+    .rep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-x); }
+    .rep-card {
+      border-radius: var(--r-bento); padding: 14px 14px 18px;
+      background: var(--heavy-gunmetal-card);
+      box-shadow: 0 24px 54px rgba(0,0,0,0.52);
+    }
+    .rep-stage { position: relative; aspect-ratio: 9 / 12; border-radius: 18px; overflow: hidden; background: #090B11; }
+    .rep-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .rep-stage .sc {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,8,12,0.42) 0%, transparent 28%, rgba(7,8,12,0.18) 50%, rgba(7,8,12,0.90) 100%);
+    }
+    .rep-stage .lg { position: absolute; top: 20px; left: 20px; height: 17px; width: auto; z-index: 2; }
+    .rep-stage .cp { position: absolute; left: 20px; right: 20px; bottom: 22px; z-index: 2; }
+    .rep-stage .cp .e { font-family: var(--f-display); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose-bright); }
+    .rep-stage .cp .t {
+      margin-top: 8px; font-family: var(--f-cn-display); font-size: 26px; font-weight: 800; line-height: 1.16; color: #FFFFFF;
+    }
+    .rep-stage .cp .g { margin-top: 8px; font-family: var(--f-display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; color: #DCE5F2; text-transform: uppercase; }
+    .rep-stage .cp .g em { font-style: italic; color: var(--ice-dot); }
+
+    /* 06 Social Presence */
+    .soc-bento { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap-x); align-items: stretch; }
+    .soc-panel {
+      border-radius: var(--r-bento); padding: 20px 20px 24px;
+      background: var(--heavy-gunmetal-card); color: #F4F7FC;
+      box-shadow: 0 24px 52px rgba(8, 11, 18, 0.42);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .og-card { position: relative; aspect-ratio: 1200 / 630; border-radius: 18px; overflow: hidden; }
+    .og-card img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
+    .og-card .sc { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,12,0.84) 0%, rgba(7,8,12,0.22) 72%); }
+    .og-in { position: absolute; inset: 0; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; z-index: 2; }
+    .og-in .lg { height: 22px; width: auto; align-self: flex-start; }
+    .og-in .t { font-family: var(--f-cn-display); font-size: clamp(24px, 2.6vw, 40px); font-weight: 800; line-height: 1.14; color: #FFFFFF; }
+    .og-in .g { margin-top: 10px; font-family: var(--f-display); font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: #DCE5F2; text-transform: uppercase; }
+    .og-in .g em { font-style: italic; color: var(--ice-dot); }
+
+    .chat-box {
+      border-radius: 18px; padding: 22px;
+      background: linear-gradient(145deg, #F6FAFF 0%, #DDE6F3 100%);
+      color: #0D1017;
+    }
+    .chat-hd { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(14,18,28,0.12); }
+    .chat-hd .av { width: 42px; height: 42px; border-radius: 50%; background: #0A0D14; display: grid; place-items: center; border: 1.5px solid #FFFFFF; }
+    .chat-hd .av img { width: 64%; }
+    .chat-hd b { font-family: var(--f-display); font-size: 15px; font-weight: 800; }
+    .chat-hd span { display: block; font-size: 12px; color: #3A4356; font-weight: 600; }
+    .bub { max-width: 86%; margin-top: 12px; padding: 12px 15px; font-size: 13.5px; line-height: 1.6; font-weight: 500; }
+    .bub.me { margin-left: auto; background: #0C0F17; color: #F4F7FC; border-radius: 16px 16px 4px 16px; }
+    .bub.ai {
+      background: #FFFFFF; color: #0E1118; border-radius: 16px 16px 16px 4px;
+      border-left: 3.5px solid #E580C0;
+      box-shadow: 0 8px 20px rgba(14, 18, 28, 0.08);
+    }
+    .bub.ai b {
+      display: inline-block; padding: 1px 7px; border-radius: 6px;
+      background: var(--ice-blue-btn); color: var(--ice-blue-ink); font-weight: 700;
+    }
+
+    .wm-shot { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0A0D14; }
+    .wm-shot video { width: 100%; height: 100%; object-fit: cover; }
+    .wm-shot .wm {
+      position: absolute; top: 16px; right: 16px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(8, 10, 16, 0.56); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .wm-shot .wm img { height: 12px; width: auto; }
+
+    .soc-av-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      padding: 26px 12px; place-items: center;
+    }
+
+    @media (max-width: 1100px) {
+      .vh-cards { display: none; }
+      .logo-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .token-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .m-showcase, .dodont-grid, .type-bento, .lay-grid-3, .rep-grid, .soc-bento { grid-template-columns: 1fr; }
+      .m-chips { justify-content: flex-start; }
+      .ratio-bar { flex-direction: column; }
+      .sc-row { grid-template-columns: 1fr; gap: 8px; }
+      .soc-av-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .logo-grid-4, .token-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER（Apple 灵动岛 × OPPO ColorOS 流体云居中悬浮胶囊） ==================== -->
+  <header class="hd" id="hd">
+    <div class="fluid-island silver-edge" style="--ebw:1.8px;">
+      <a href="./index.html" class="hd-logo" aria-label="miraduo 官网首页">
+        <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" />
+      </a>
+
+      <span class="island-sep" aria-hidden="true"></span>
+
+      <button type="button" class="fluid-cloud-capsule" id="vi-fluid-cloud" title="当前 VI 章节状态">
+        <span class="cloud-orb">
+          <img id="vi-island-thumb" src="./assets/site-original/still-dusk-original.png" alt="" />
+        </span>
+        <span class="cloud-wave" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="cloud-status" id="vi-island-status">VI 总册 · 定稿版</span>
+      </button>
+
+      <nav class="hd-nav" id="vi-nav" aria-label="VI 导航">
+        <span class="nav-glider" id="vi-glider" aria-hidden="true"></span>
+        <a href="#logo" data-sec="logo">Logo</a>
+        <a href="#color" data-sec="color">Color</a>
+        <a href="#type" data-sec="type">Type</a>
+        <a href="#layout" data-sec="layout">Layout</a>
+        <a href="#footage" data-sec="footage">Footage</a>
+        <a href="#social" data-sec="social">Social</a>
+      </nav>
+
+      <a href="./index.html" class="btn-ice-diamond btn-island-cta silver-edge" style="--ebw:1.6px;">
+        <i class="star-spark">✦</i>
+        <span>返回官网 ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="vh" id="top">
+    <video autoplay muted loop playsinline src="./assets/site-original/film-dusk-original.mp4" poster="./assets/site-original/still-dusk-original.png"></video>
+    <div class="hero-scrim"></div>
+    <div class="vh-in">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow-row">
+            <span class="mercury-eyebrow"><i></i>miraduo · Visual Identity System</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h1 class="vh-ttl">Visual<br /><em>Identity</em></h1>
+          <div class="vh-cn">重电镀铬银 × 冷调冰晶钛粉 × 冰钻渐变蓝</div>
+          <p class="vh-sub">背景影像随时随项目更换，品牌识别恒定如一：70% 重铬银与曜石黑压舱、26% 冰晶钛粉×铂银大面板定调、4% 冰钻渐变蓝精准点亮核心转化。</p>
+        </div>
+
+        <div class="vh-cards">
+          <div class="mini-spec silver-edge" style="--ebw:1.8px;">
+            <div class="k">Base · 70%</div>
+            <div class="sw" style="background:linear-gradient(135deg,#080A10 0%,#262E3E 45%,#DCE6F5 100%);"></div>
+            <div class="v">70%<small>重铬钢银 &amp; 曜石舞台</small></div>
+          </div>
+          <div class="mini-spec silver-edge" style="--ebw:1.8px;">
+            <div class="k">Surface · 26%</div>
+            <div class="sw" style="background:var(--rose-pink-grad);"></div>
+            <div class="v">26%<small>冰晶钛粉 × 液态铂银</small></div>
+          </div>
+          <div class="mini-spec silver-edge" style="--ebw:1.8px;">
+            <div class="k">Spotlight · 4%</div>
+            <div class="sw" style="background:var(--ice-blue-btn);"></div>
+            <div class="v" style="color:var(--ice-dot);">4%<small>冰钻渐变蓝核心转化</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 01 LOGO ==================== -->
+  <section class="sec-stage-dark" id="logo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="vi-no">01</span>
+            <span class="mercury-eyebrow"><i></i>Logo System</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Brand <em>Logo</em></h2>
+        </div>
+        <p class="sec-desc rv">严格锁死官方原版 miraduo 七字母连写与小写 m 矢量轮廓（一笔不改）。主视觉启用 8 切面 45° 重电镀铬银倒角配斜切刀锋玫瑰粉芯；小尺寸水印与浅底文档退回高对比纯净平面矢量。</p>
+      </div>
+
+      <div class="logo-stage silver-edge rv" style="--ebw:2.4px;">
+        <span class="corner" style="top:20px;left:22px;">Primary · 8-Plane Heavy Chrome × Rose Core</span>
+        <span class="corner" style="top:20px;right:22px;">Display ≥ 220 px</span>
+        <img src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo 3D 重铬银棱角×玫瑰粉芯主标" />
+        <span class="corner" style="bottom:20px;left:22px;">Clear Space ≥ 1/4 H</span>
+        <span class="corner" style="bottom:20px;right:22px;">Official Vector Outline Locked</span>
+      </div>
+
+      <div class="logo-grid-4">
+        <div class="lv-card silver-edge rv" style="--ebw:2px;">
+          <div class="lv-box" style="background:#080A10;border:1px solid rgba(255,255,255,0.18);">
+            <img class="w" src="./assets/official/wordmark-white.svg" alt="miraduo 纯白平面字标" />
+          </div>
+          <div class="lv-foot"><b>纯白平面字标</b><span>小尺寸水印 · 视频角标</span></div>
+        </div>
+
+        <div class="lv-card silver-edge rv" style="--ebw:2px;">
+          <div class="lv-box photo">
+            <img class="bg" src="./assets/site-original/still-city-original.png" alt="" style="object-position:center 20%;" />
+            <img class="w" src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo 影像叠置" />
+          </div>
+          <div class="lv-foot"><b>真人原片叠置</b><span>原片保色 · 3D 重银或纯白</span></div>
+        </div>
+
+        <div class="lv-card silver-edge rv" style="--ebw:2px;">
+          <div class="lv-box" style="background:var(--heavy-silver-card);">
+            <img class="w" src="./assets/official/wordmark-cyber-light.svg" alt="miraduo 重铬浅底标" />
+          </div>
+          <div class="lv-foot"><b>拉丝钢银底板</b><span>重银主区 · 亮面铭牌</span></div>
+        </div>
+
+        <div class="lv-card silver-edge rv" style="--ebw:2px;">
+          <div class="lv-box" style="background:var(--rose-pink-grad);">
+            <img class="w" src="./assets/official/wordmark-ink.svg" alt="miraduo 深墨单色标" />
+          </div>
+          <div class="lv-foot"><b>冰晶钛粉底板</b><span>海报签章 · 高对比纯黑标</span></div>
+        </div>
+      </div>
+
+      <div class="m-showcase silver-edge rv" style="--ebw:2.2px;">
+        <div>
+          <span class="mercury-eyebrow" style="font-size:11px;padding:4px 12px;"><i></i>Symbol · Art m</span>
+          <h3 class="bc-h3" style="margin-top:16px;color:#FFFFFF;">独立艺术小写 m，统领全网社交头像与智能体印记。</h3>
+          <p class="bc-p" style="color:#AEB9CD;max-width:520px;">16–32px 浏览器标签页采用高对比纯平面矢量；48px 以上社交头像、App 图标与 AI 对话窗全面启用 3D 重铬银棱角×玫瑰粉芯 m，底盘严格限定为重工铬银、舞台曜石、冰钻蓝或原色实拍影像。</p>
+        </div>
+        <div class="m-chips">
+          <div class="m-chip-wrap">
+            <div class="m-chip" style="background:var(--heavy-silver-card);"><img src="./assets/official/m-cyber-light.svg" alt="重工铬银 m" /></div>
+            <span>重工铬银</span>
+          </div>
+          <div class="m-chip-wrap">
+            <div class="m-chip" style="background:#0A0C13;"><img src="./assets/official/m-cyber-dark.svg" alt="舞台曜石 m" /></div>
+            <span>舞台曜石</span>
+          </div>
+          <div class="m-chip-wrap">
+            <div class="m-chip" style="background:linear-gradient(135deg,#0B2447,#3594FF);"><img src="./assets/official/m-cyber-dark.svg" alt="冰钻点睛 m" /></div>
+            <span>冰钻点睛</span>
+          </div>
+          <div class="m-chip-wrap">
+            <div class="m-chip sq" style="background-image:linear-gradient(rgba(10,12,18,0.34),rgba(10,12,18,0.34)),url('./assets/site-original/still-dusk-original.png');"><img src="./assets/official/m-cyber-dark.svg" alt="原片影像 m" /></div>
+            <span>App 圆角图标</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 02 COLOR ==================== -->
+  <section class="sec-heavy-silver" id="color">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="vi-no">02</span>
+            <span class="mercury-eyebrow"><i></i>Color &amp; Material · 70 / 26 / 4</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Color <em>Architecture</em></h2>
+        </div>
+        <p class="sec-desc rv">告别单 HEX 塑料平涂与暖俗化妆品粉。以重工拉丝钢银与 OLED 曜石黑建立沉稳重力，冷调冰晶钛粉×液态铂银塑造大尺度科技主面，4% 冰钻渐变蓝专司唯一转化聚光灯。</p>
+      </div>
+
+      <div class="ratio-bar silver-edge rv" style="--ebw:2.4px;">
+        <div class="ratio-seg" style="flex:70;background:linear-gradient(140deg,#080A10 0%,#161C28 52%,#2A3346 100%);color:#F4F7FC;">
+          <div class="p">70%</div>
+          <div>
+            <div class="nm">重工电镀铬银 &amp; OLED 曜石黑 · Gravity Base</div>
+            <div class="hx">#06070C ↔ #6E7B90 · #BCC7D8 · #E4ECF6</div>
+            <div class="role">交替铺设的压舱主场底盘与 16 节点暗枪铬高反差金属倒角，彻底消除浅灰发飘感，托举原色影视大片。</div>
+          </div>
+        </div>
+        <div class="ratio-seg" style="flex:26;background:var(--rose-pink-grad);color:#0E1118;min-width:250px;">
+          <div class="p">26%</div>
+          <div>
+            <div class="nm">冰晶阳极钛粉 × 液态铂银 · Brand Plate</div>
+            <div class="hx">#F6D0EB → #E594CA → #FFFFFF → #DCE6F5</div>
+            <div class="role">仅用于 2×2 / 2×1 Bento 主焦点卡、巨型宣言铭牌与首屏高亮科技粉 CTA；绝不在小按钮上做半粉半银硬切。</div>
+          </div>
+        </div>
+        <div class="ratio-seg" style="flex:14;background:var(--ice-blue-btn);color:#061326;min-width:210px;">
+          <div class="p">4%</div>
+          <div>
+            <div class="nm">冰钻渐变蓝 · Spotlight</div>
+            <div class="hx">#E4F8FF → #7CE0FF → #3594FF</div>
+            <div class="role">单屏唯一聚光灯：严格保留给「立即生成」主转化按钮与 6–8px 精密光点。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="token-grid">
+        <div class="tk-card silver-edge rv" style="--ebw:2px;">
+          <div class="tk-sw" style="background:var(--stage-obsidian-canvas);"></div>
+          <div class="tk-meta"><b>曜石舞台纯黑底</b><code>--stage-obsidian-canvas</code></div>
+          <p>纯净 OLED 深黑场域（#06070C → #0E111A），零淡粉脏雾、零杂色光斑，让视频与重银棱角极致锐利。</p>
+        </div>
+
+        <div class="tk-card silver-edge rv" style="--ebw:2px;">
+          <div class="tk-sw" style="background:var(--heavy-silver-canvas);"></div>
+          <div class="tk-meta"><b>重工拉丝钢银底盘</b><code>--heavy-silver-canvas</code></div>
+          <p>多节点冷钢银折光板（#6E7B90 ↔ #E4ECF6），赋予浅色板块厚重精密的金属机甲体量感。</p>
+        </div>
+
+        <div class="tk-card silver-edge rv" style="--ebw:2px;">
+          <div class="tk-sw" style="background:var(--rose-pink-grad);"></div>
+          <div class="tk-meta"><b>冰晶钛粉 × 铂银大面板</b><code>--rose-pink-grad</code></div>
+          <p>左段冷调冰莓阳极氧化粉 → 中段炽白镜面反光脊 → 右段液态铂银，专为大号 Bento 卡打造科技金属张力。</p>
+        </div>
+
+        <div class="tk-card silver-edge rv" style="--ebw:2px;">
+          <div class="tk-sw" style="background:radial-gradient(90% 130% at 88% 14%, #FFFFFF 0%, rgba(255, 226, 248, 0.72) 26%, transparent 60%), linear-gradient(124deg, #FFDDF5 0%, #FF7AD0 44%, #EA3FA8 84%, #FFAEE4 100%);"></div>
+          <div class="tk-meta"><b>冷调冰晶科技粉按键</b><code>.btn-cyber-pink</code></div>
+          <p>高明度冷光玫瑰晶石质感，专用于首屏「✦ 从分镜开始 →」主召唤按键，与首屏粉银棱巨标呼应。</p>
+        </div>
+
+        <div class="tk-card silver-edge rv" style="--ebw:2px;">
+          <div class="tk-sw" style="background:var(--ice-blue-btn);"></div>
+          <div class="tk-meta"><b>冰钻渐变蓝转化键</b><code>--ice-blue-btn</code></div>
+          <p>顶部灵动岛「✦ 立即生成」与 Bento 核心生成入口唯一指定点睛色，严禁在普通装饰块泛滥。</p>
+        </div>
+
+        <div class="tk-card silver-edge rv" style="--ebw:2px;">
+          <div class="tk-sw" style="background:var(--heavy-chrome-ring);"></div>
+          <div class="tk-meta"><b>16 节点重枪铬倒角环</b><code>--heavy-chrome-ring</code></div>
+          <p>深枪铁（#202634）与纯白镜面峰值交替折射的物理金属边框（1.6px–2.4px），拒绝廉价单色灰线。</p>
+        </div>
+      </div>
+
+      <div class="dodont-grid">
+        <div class="dd-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="dd-shot">
+            <img class="bg" src="./assets/site-original/still-city-original.png" alt="" />
+            <div class="sc"></div>
+            <div class="dd-copy">
+              <span class="mercury-eyebrow" style="font-size:10.5px;padding:4px 11px;"><i></i>miraduo · AI Content Agent</span>
+              <div style="margin-top:10px;font-family:var(--f-cn-display);font-size:clamp(22px,2.3vw,32px);font-weight:800;line-height:1.12;">
+                <span style="color:#F0F6FF;">为视觉内容</span><span style="color:#FF7ED2;">而焦虑？</span>
+              </div>
+              <span class="btn-cyber-pink silver-edge" style="margin-top:14px;height:40px;padding:0 18px;font-size:13px;border-radius:14px;--ebw:1.6px;">✦ 从分镜开始 →</span>
+            </div>
+          </div>
+          <div class="dd-foot">
+            <span class="dd-badge ok">DO ✓ 正确示范</span>
+            <span>真人原片 100% 保色零条纹 · 几何大字无描边 · 单一高亮主按键聚焦</span>
+          </div>
+        </div>
+
+        <div class="dd-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="dd-shot">
+            <img class="bg" src="./assets/site-original/still-city-original.png" alt="" />
+            <div class="sc" style="background:repeating-linear-gradient(90deg,rgba(238,126,173,0.34) 0 8px,rgba(12,14,20,0.42) 8px 16px),linear-gradient(120deg,rgba(238,126,173,0.45),rgba(188,239,84,0.32));"></div>
+            <div class="dd-copy">
+              <div style="font-size:11px;font-weight:700;color:#BCEF54;letter-spacing:0.14em;">MIRADUO · WRONG OVERLAY</div>
+              <div style="margin-top:10px;font-family:serif;font-size:clamp(22px,2.3vw,32px);font-weight:700;color:#FF92C2;-webkit-text-stroke:2px #D4DCE5;">为视觉内容而焦虑？</div>
+              <span style="margin-top:14px;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:14px;background:linear-gradient(90deg,#EE7EAD 50%,#D4DCE5 50%);color:#111;font-size:13px;font-weight:700;border:2px solid #BCEF54;">从分镜开始 →</span>
+            </div>
+          </div>
+          <div class="dd-foot">
+            <span class="dd-badge ng">DON'T ✗ 严禁踩雷</span>
+            <span>禁竖百叶条纹与脏粉雾罩图 · 禁文字粗银描边与宋体 · 禁小按钮半粉半银或绿边</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 03 TYPOGRAPHY ==================== -->
+  <section class="sec-stage-dark" id="type">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="vi-no">03</span>
+            <span class="mercury-eyebrow"><i></i>Typography Pairing</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Core <em>Typography</em></h2>
+        </div>
+        <p class="sec-desc rv">中英文同骨同源：英文采用硬朗方肩几何无衬线 Saira，中文展示巨标严格匹配方硬几何外框与 45° 机械微折角的「阿里妈妈数黑体」，纯矢量锋利直出，绝不加任何描边。</p>
+      </div>
+
+      <div class="type-bento">
+        <div class="type-specimen silver-edge rv" style="--ebw:2.2px;">
+          <div class="bc-kicker" style="color:var(--ice-dot);">English Display · Geometric Sans</div>
+          <div class="aa-en">Aa</div>
+          <div class="type-foot">
+            <b>Saira · 600 / 700 / 800 + Italic</b>
+            <span>英文主标题 · 灵动岛导航 · 巨型指标数字 · 全大写</span>
+          </div>
+        </div>
+
+        <div class="type-specimen silver-edge rv" style="--ebw:2.2px;">
+          <div class="bc-kicker" style="color:var(--rose-bright);">Chinese Display · 1:1 Saira Skeleton Match</div>
+          <div class="aa-cn">变现</div>
+          <div class="type-foot">
+            <b>阿里妈妈数黑体 Alimama ShuHeiTi · Bold</b>
+            <span>中文核心大标题 · 方硬几何平切笔端 · 纯矢量零描边</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scale-box silver-edge rv" style="--ebw:2.2px;">
+        <div class="sc-row">
+          <div class="sc-k">01 · English Monolith<em>Saira 700/800 · 54–116 px</em></div>
+          <div style="font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(34px,4.8vw,74px);line-height:1;">
+            VIBE. CREATE. <span style="font-style:italic;padding:2px 18px;border-radius:14px;background:var(--pink-silver-monolith);color:#140A11;">MONETIZE. ✦</span>
+          </div>
+        </div>
+
+        <div class="sc-row">
+          <div class="sc-k">02 · 中文首屏巨标<em>阿里妈妈数黑体 · 46–92 px</em></div>
+          <div style="font-family:var(--f-cn-display);font-size:clamp(32px,4.2vw,64px);font-weight:800;line-height:1.1;">
+            <span style="background:linear-gradient(180deg,#FFFFFF 15%,#DCE6F5 68%,#A2B0C6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">你的 AI </span><span style="background:linear-gradient(120deg,#FFE4F8 0%,#FF7ED2 48%,#FFFFFF 64%,#FF64C6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">赚不了钱吗？</span>
+          </div>
+        </div>
+
+        <div class="sc-row">
+          <div class="sc-k">03 · Bento 主卡标题<em>阿里妈妈数黑体 · 24–44 px</em></div>
+          <div style="font-family:var(--f-cn-display);font-size:clamp(22px,2.4vw,34px);font-weight:800;color:#FFFFFF;line-height:1.22;">
+            以变现为核心的 AI 内容智能体 · 前三秒留人，后三秒成交。
+          </div>
+        </div>
+
+        <div class="sc-row">
+          <div class="sc-k">04 · 正文与辅助说明<em>PingFang SC · 14–16 px · lh 1.72</em></div>
+          <p style="font-family:var(--f-cn);font-size:15.5px;color:#CFD8E8;max-width:740px;line-height:1.75;">
+            正文阅读区退回克制清晰的苹方（PingFang SC / Noto Sans SC 400–500），与上方 4–5 倍字号的几何巨标拉开戏剧反差，保证长文脚本与商业卖点一眼读懂。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 04 LAYOUT & FLUID ISLAND ==================== -->
+  <section class="sec-heavy-silver" id="layout">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="vi-no">04</span>
+            <span class="mercury-eyebrow"><i></i>Spatial &amp; Bento Rules</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Fluid Island &amp; <em>Bento</em></h2>
+        </div>
+        <p class="sec-desc rv">顶栏采用 Apple 灵动岛 × OPPO ColorOS 流体云悬浮胶囊；内容区严守苹果 Bento 2×2 主导网格、同心圆角公式与「图归图、字归字」原色铁律。</p>
+      </div>
+
+      <div class="lay-grid-3">
+        <article class="lay-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="lay-diagram" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;">
+            <div style="width:94%;height:38px;border-radius:999px;background:#0A0D14;border:1.5px solid rgba(255,255,255,0.55);padding:4px 5px 4px 12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,0.5);">
+              <span style="font-family:var(--f-display);font-size:11px;font-weight:800;color:#FF8AD4;">miraduo</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.1);font-size:10px;color:#EEF4FC;"><i style="width:8px;height:8px;border-radius:50%;background:var(--ice-dot);display:inline-block;"></i>实拍 · 01</span>
+              <span style="padding:5px 11px;border-radius:999px;background:var(--ice-blue-btn);color:#061326;font-size:10px;font-weight:800;">✦ 立即生成</span>
+            </div>
+            <div style="font-family:var(--f-display);font-size:11px;letter-spacing:0.14em;color:#9BA8BE;text-transform:uppercase;">999px Concentric Capsule · 6px Gap</div>
+          </div>
+          <div>
+            <h3>A · 灵动岛 × ColorOS 流体云顶栏</h3>
+            <p>摒弃传统通栏死板方条。居中 999px 黑曜液态玻璃胶囊内嵌实时片场圆窗、三轨律动声波、弹性水滴滑块与同心全圆冰钻蓝 CTA（严格保持 6px 流体间隙）。</p>
+          </div>
+        </article>
+
+        <article class="lay-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="lay-diagram" style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:8px;">
+            <div style="grid-column:span 2;grid-row:span 2;border-radius:14px;background:var(--rose-pink-grad);padding:10px;display:flex;flex-direction:column;justify-content:space-between;">
+              <span style="font-family:var(--f-display);font-size:9px;font-weight:800;color:#111;">2×2 HERO</span>
+              <span style="align-self:flex-end;padding:3px 8px;border-radius:999px;background:var(--ice-blue-btn);font-size:8px;font-weight:800;color:#061326;">✦ CTA</span>
+            </div>
+            <div style="border-radius:12px;background:#1F2533;border:1px solid rgba(255,255,255,0.3);"></div>
+            <div style="border-radius:12px;background:var(--heavy-silver-card);"></div>
+            <div style="grid-column:span 2;border-radius:12px;background:var(--heavy-silver-card);"></div>
+          </div>
+          <div>
+            <h3>B · Apple Bento 2×2 主导网格</h3>
+            <p>拒绝均分豆腐块。4 列网格由一张 2×2 冰晶钛粉×铂银大卡统领视觉重心；横向间距锁定 16px，纵向间距 16–24px，外卡 28px 与内图 16px 保持同心圆角。</p>
+          </div>
+        </article>
+
+        <article class="lay-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="lay-diagram" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#171B26;border:1px solid rgba(255,255,255,0.28);">
+              <img src="./assets/site-original/still-city-original.png" alt="" style="height:68%;width:100%;object-fit:cover;" />
+              <div style="padding:6px 8px;font-size:9.5px;font-weight:700;color:#F4F7FC;">100% 原色直出</div>
+            </div>
+            <div style="border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#171B26;border:1px solid rgba(255,255,255,0.28);">
+              <img src="./assets/site-original/lipstick-reference-poster.jpg" alt="" style="height:68%;width:100%;object-fit:cover;" />
+              <div style="padding:6px 8px;font-size:9.5px;font-weight:700;color:#F4F7FC;">上图下字 · 不糊图</div>
+            </div>
+          </div>
+          <div>
+            <h3>C · 图归图、字归字（100% 原色）</h3>
+            <p>穿搭、美妆与短剧成片装入重枪铬金属相框，画面 100% 原色直出（零粉雾滤镜、零竖条纹），标题与分类独立落于框底信息栏。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 05 REPLACEABLE FOOTAGE ==================== -->
+  <section class="sec-stage-dark" id="footage">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="vi-no">05</span>
+            <span class="mercury-eyebrow"><i></i>Any Footage · Constant VI</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Any <em>Footage</em></h2>
+        </div>
+        <p class="sec-desc rv">同一套纯白字标、数黑体主标题与冰钻蓝转化胶囊，分别置于室内暖调、街头日光与美妆带货三支不同原色视频之上——背景随业务切换，miraduo 一眼即识。</p>
+      </div>
+
+      <div class="rep-grid">
+        <div class="rep-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="rep-stage">
+            <video autoplay muted loop playsinline src="./assets/site-original/film-03-original.mp4"></video>
+            <div class="sc"></div>
+            <img class="lg" src="./assets/official/wordmark-white.svg" alt="miraduo" />
+            <div class="cp">
+              <div class="e">AI Content Agent</div>
+              <div class="t">为视觉内容<br />而焦虑？</div>
+              <div class="g">Make content that <em>pays</em></div>
+              <span class="btn-ice-diamond btn-ice-sm silver-edge" style="margin-top:14px;--ebw:1.5px;">✦ 从分镜开始 →</span>
+            </div>
+          </div>
+          <div class="lv-foot"><b>FILM 03</b><span>室内实拍 · 100% 原色直出</span></div>
+        </div>
+
+        <div class="rep-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="rep-stage">
+            <video autoplay muted loop playsinline src="./assets/site-original/film-city-original.mp4" poster="./assets/site-original/still-city-original.png"></video>
+            <div class="sc"></div>
+            <img class="lg" src="./assets/official/wordmark-white.svg" alt="miraduo" />
+            <div class="cp">
+              <div class="e">AI Content Agent</div>
+              <div class="t">你的 AI<br />赚不了钱吗？</div>
+              <div class="g">Make content that <em>pays</em></div>
+              <span class="btn-ice-diamond btn-ice-sm silver-edge" style="margin-top:14px;--ebw:1.5px;">✦ 从分镜开始 →</span>
+            </div>
+          </div>
+          <div class="lv-foot"><b>FILM CITY</b><span>街头时尚 · 100% 原色直出</span></div>
+        </div>
+
+        <div class="rep-card silver-edge rv" style="--ebw:2.2px;">
+          <div class="rep-stage">
+            <video autoplay muted loop playsinline src="./assets/site-original/lipstick-reference.mp4" poster="./assets/site-original/lipstick-reference-poster.jpg"></video>
+            <div class="sc"></div>
+            <img class="lg" src="./assets/official/wordmark-white.svg" alt="miraduo" />
+            <div class="cp">
+              <div class="e">Commerce Studio</div>
+              <div class="t">想把灵感<br />直接变成钱？</div>
+              <div class="g">Make content that <em>pays</em></div>
+              <span class="btn-ice-diamond btn-ice-sm silver-edge" style="margin-top:14px;--ebw:1.5px;">✦ 从分镜开始 →</span>
+            </div>
+          </div>
+          <div class="lv-foot"><b>LIPSTICK</b><span>美妆种草 · 100% 原色直出</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== 06 SOCIAL PRESENCE ==================== -->
+  <section class="sec-heavy-silver" id="social">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-row rv">
+            <span class="vi-no">06</span>
+            <span class="mercury-eyebrow"><i></i>Internet &amp; Social First</span>
+            <span class="eyebrow-beam" aria-hidden="true"></span>
+          </div>
+          <h2 class="big-ttl rv">Social <em>Presence</em></h2>
+        </div>
+        <p class="sec-desc rv">面向小红书、抖音、微信、X 与 AI 智能体对话界面：1200×630 转发分享卡、智能体对话窗、短视频安全区角标与官方头像矩阵统一遵循 70 / 26 / 4 铁律。</p>
+      </div>
+
+      <div class="soc-bento">
+        <div class="soc-panel silver-edge rv" style="--ebw:2.2px;">
+          <div class="og-card">
+            <img class="bg" src="./assets/site-original/still-city-original.png" alt="" />
+            <div class="sc"></div>
+            <div class="og-in">
+              <img class="lg" src="./assets/official/wordmark-white.svg" alt="miraduo" />
+              <div>
+                <div class="t">做可以变现的内容。</div>
+                <div class="g">Make content that <em>pays</em></div>
+              </div>
+            </div>
+          </div>
+          <div class="lv-foot"><b>微信 / X 链接转发卡 · 1200 × 630</b><span>原色大片 + 纯白字标 + 冰钻点睛</span></div>
+        </div>
+
+        <div class="soc-panel silver-edge rv" style="--ebw:2.2px;">
+          <div class="chat-box">
+            <div class="chat-hd">
+              <div class="av"><img src="./assets/official/m-cyber-dark.svg" alt="m" /></div>
+              <div><b>miraduo Agent</b><span>AI 商业分镜智能体 · 实时在线</span></div>
+            </div>
+            <div class="bub me">帮我把这支口红做成 15 秒高转化带货视频</div>
+            <div class="bub ai">已拆解为 4 镜可执行分镜：前 3 秒丝绒质地微距，第 2 镜上唇原色对比，结尾 <b>加购锚点</b> 定格 1.5 秒。</div>
+            <div class="bub me">画幅锁定 9:16 竖屏</div>
+            <div class="bub ai">已就绪，预计 <b>00:15</b> 出片，正在启动渲染队列。</div>
+          </div>
+          <div class="lv-foot"><b>AI 智能体对话窗</b><span>曜石用户气泡 · 科技粉侧线 · 冰钻蓝关键参数</span></div>
+        </div>
+
+        <div class="soc-panel silver-edge rv" style="--ebw:2.2px;">
+          <div class="wm-shot">
+            <video autoplay muted loop playsinline src="./assets/site-original/floating-outfit-showcase-20261106.mp4" poster="./assets/site-original/floating-outfit-showcase-20261106-poster.jpg"></video>
+            <div class="wm"><img src="./assets/official/wordmark-white.svg" alt="miraduo" /></div>
+          </div>
+          <div class="lv-foot"><b>短视频右上安全区水印</b><span>轻雾黑曜胶囊 + 纯白字标，避开底部字幕与右侧点赞栏</span></div>
+        </div>
+
+        <div class="soc-panel silver-edge rv" style="--ebw:2.2px;">
+          <div class="soc-av-grid">
+            <div class="m-chip-wrap">
+              <div class="m-chip" style="background:var(--heavy-silver-card);"><img src="./assets/official/m-cyber-light.svg" alt="" /></div>
+              <span>小红书 / 抖音主号</span>
+            </div>
+            <div class="m-chip-wrap">
+              <div class="m-chip" style="background:#0A0C13;"><img src="./assets/official/m-cyber-dark.svg" alt="" /></div>
+              <span>X / 国际官号</span>
+            </div>
+            <div class="m-chip-wrap">
+              <div class="m-chip" style="background:linear-gradient(135deg,#0B2447,#3594FF);"><img src="./assets/official/m-cyber-dark.svg" alt="" /></div>
+              <span>Studio 创作号</span>
+            </div>
+            <div class="m-chip-wrap">
+              <div class="m-chip sq" style="background:var(--rose-pink-grad);"><img src="./assets/official/m-cyber-light.svg" alt="" /></div>
+              <span>桌面 / iOS 图标</span>
+            </div>
+          </div>
+          <div class="lv-foot"><b>全平台官方头像矩阵</b><span>圆形社交主页 · 连续曲率圆角 App 图标</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flare-divider" aria-hidden="true"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft-top">
+        <nav class="ft-social" aria-label="VI 章节快速跳转">
+          <a href="#logo">01 Logo</a>
+          <a href="#color">02 Color</a>
+          <a href="#type">03 Type</a>
+          <a href="#layout">04 Layout</a>
+          <a href="#footage">05 Footage</a>
+          <a href="#social">06 Social</a>
+        </nav>
+        <div class="ft-mark-stage">
+          <img class="ft-mark" src="./assets/official/wordmark-cyber-dark.svg" alt="miraduo" />
+        </div>
+      </div>
+
+      <div class="ft-gap"></div>
+
+      <div class="ft-bot">
+        <div>
+          <div class="ft-label">miraduo family</div>
+          <nav class="ft-menu">
+            <a href="./index.html">miraduo Flagship UI</a>
+            <a href="./index-v4.html#studio">miraduo Studio</a>
+            <a href="./palette.html">miraduo Palette Lab</a>
+          </nav>
+        </div>
+        <div class="ft-legal">
+          <nav><a href="#top">Back to Top ↑</a><a href="./index.html">Home ↗</a></nav>
+          <p>© 2026 miraduo · 重电镀铬银 × 冷调冰晶钛粉 × 冰钻渐变蓝 · 背景可换，VI 恒定。</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./cyber-logo-3d.js?v=26"></script>
+  <script>
+    (function () {
+      const hd = document.getElementById('hd');
+      const nav = document.getElementById('vi-nav');
+      const glider = document.getElementById('vi-glider');
+      const navLinks = nav ? Array.from(nav.querySelectorAll('a')) : [];
+      const statusEl = document.getElementById('vi-island-status');
+      const thumbEl = document.getElementById('vi-island-thumb');
+      const cloudBtn = document.getElementById('vi-fluid-cloud');
+
+      function moveGlider(link) {
+        if (!glider || !link) {
+          if (glider) glider.style.opacity = '0';
+          return;
+        }
+        glider.style.width = link.offsetWidth + 'px';
+        glider.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+        glider.style.opacity = '1';
+      }
+
+      let pinnedLink = null;
+      navLinks.forEach((a) => a.addEventListener('mouseenter', () => moveGlider(a)));
+      if (nav) nav.addEventListener('mouseleave', () => moveGlider(pinnedLink));
+      if (cloudBtn) cloudBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      const VI_SECS = [
+        { id: 'logo',    label: '01 · 重银粉棱标', thumb: './assets/site-original/still-dusk-original.png' },
+        { id: 'color',   label: '02 · 70/26/4 色系', thumb: './assets/site-original/still-city-original.png' },
+        { id: 'type',    label: '03 · 数黑体×Saira', thumb: './assets/site-original/work-01.png' },
+        { id: 'layout',  label: '04 · 灵动岛×Bento', thumb: './assets/site-original/floating-outfit-showcase-20261106-poster.jpg' },
+        { id: 'footage', label: '05 · 原片百搭实证', thumb: './assets/site-original/lipstick-reference-poster.jpg' },
+        { id: 'social',  label: '06 · 社交应用矩阵', thumb: './assets/site-original/still-city-original.png' }
+      ];
+
+      function updateStatus(text, thumb) {
+        if (statusEl && statusEl.textContent !== text) statusEl.textContent = text;
+        if (thumb && thumbEl && !thumbEl.src.endsWith(thumb.replace('./', ''))) thumbEl.src = thumb;
+      }
+
+      const onScroll = () => {
+        const y = window.scrollY;
+        if (hd) hd.classList.toggle('is-shrunk', y > 48);
+        const mid = y + window.innerHeight * 0.36;
+        let matched = null;
+        for (const s of VI_SECS) {
+          const el = document.getElementById(s.id);
+          if (el && mid >= el.offsetTop && mid < el.offsetTop + el.offsetHeight) {
+            matched = s;
+            break;
+          }
+        }
+        if (matched) {
+          updateStatus(matched.label, matched.thumb);
+          pinnedLink = navLinks.find((a) => a.dataset.sec === matched.id) || null;
+          navLinks.forEach((a) => a.classList.toggle('is-cur', a === pinnedLink));
+          moveGlider(pinnedLink);
+        } else if (y < window.innerHeight * 0.5) {
+          updateStatus('VI 总册 · 定稿版', './assets/site-original/still-dusk-original.png');
+          pinnedLink = null;
+          navLinks.forEach((a) => a.classList.remove('is-cur'));
+          moveGlider(null);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+    })();
+  </script>
+</body>
+</html>

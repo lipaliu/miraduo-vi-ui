@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miraduo — 8 套「粉 + 银 + 第 3 色」实景对比</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --f-display: 'Saira', 'Futura', 'Avenir Next', -apple-system, sans-serif;
+      --f-cn: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      --silver-bg: linear-gradient(135deg, #F4F7FB 0%, #DCE3EE 52%, #C4CEDD 100%);
+      --pink: #EA81B3;
+      --ink: #0D0C10;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--f-cn); background: #E6EBF3; color: var(--ink); }
+
+    .wrap { max-width: 1560px; margin: 0 auto; padding: 0 48px; }
+
+    /* Top Header */
+    .top-hd { padding: 40px 0 28px; background: var(--silver-bg); border-bottom: 1px solid rgba(13,12,16,0.1); }
+    .top-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+    .eb { font-family: var(--f-display); font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #B4467D; }
+    h1 { font-family: var(--f-display); font-size: clamp(34px, 3.8vw, 56px); font-weight: 700; text-transform: uppercase; line-height: 1.02; margin-top: 10px; }
+    .sub { max-width: 680px; font-size: 14.5px; line-height: 1.7; color: #4A4854; margin-top: 10px; }
+    .vid-switch { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vid-btn {
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+      background: rgba(255,255,255,0.72); border: 1px solid rgba(13,12,16,0.12); color: #363440; cursor: pointer;
+      transition: all .2s;
+    }
+    .vid-btn.is-active { background: #0D0C10; color: #fff; border-color: #0D0C10; }
+
+    /* Interactive 8-Palette Selector Strip */
+    .picker-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin: 24px 0 22px;
+    }
+    .pk {
+      text-align: left; cursor: pointer; padding: 14px 16px; border-radius: 16px;
+      background: rgba(255,255,255,0.78); border: 1.5px solid rgba(13,12,16,0.08);
+      display: flex; flex-direction: column; gap: 10px; transition: all .22s ease;
+    }
+    .pk:hover { transform: translateY(-2px); background: #fff; }
+    .pk.is-active { background: #fff; border-color: #0D0C10; box-shadow: 0 12px 28px rgba(13,12,16,0.12); }
+    .pk-top { display: flex; justify-content: space-between; align-items: center; }
+    .pk-no { font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: #6E6A78; }
+    .pk-src { font-size: 11px; color: #8A8594; }
+    .pk-name { font-size: 15px; font-weight: 600; color: #0D0C10; }
+    .pk-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); }
+    .pk-hex { font-family: var(--f-display); font-size: 11.5px; color: #565260; }
+
+    /* Live Hero Preview Stage (with Fluted Glass Prism Detail from Justin) */
+    .stage {
+      position: relative; height: 74vh; min-height: 560px; border-radius: 26px; overflow: hidden;
+      background: #121016; border: 2.5px solid #F8FAFF;
+      box-shadow: 0 28px 68px rgba(18, 22, 34, 0.18);
+    }
+    .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .stage .scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(14,12,18,0.72) 0%, rgba(14,12,18,0.22) 56%, rgba(14,12,18,0.08) 100%),
+        linear-gradient(180deg, rgba(14,12,18,0.44) 0%, rgba(14,12,18,0) 26%, rgba(14,12,18,0.78) 100%);
+    }
+    /* Fluted glass vertical prism strips (subtle optical luxury detail) */
+    .stage .fluted {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 32%; pointer-events: none;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 14px);
+      mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.85));
+      -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.85));
+    }
+    .stage .ps-glow {
+      position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+      background:
+        radial-gradient(65% 65% at 96% 100%, rgba(234, 129, 179, 0.42), transparent 68%),
+        radial-gradient(50% 55% at 0% 0%, rgba(226, 234, 246, 0.28), transparent 65%);
+    }
+    .bar {
+      position: absolute; inset: 18px 22px auto; height: 62px; padding: 0 26px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 3;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(244,247,252,0.22), rgba(212,220,229,0.10));
+      backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(244,247,252,0.46);
+    }
+    .bar img { height: 19px; }
+    .bar nav { display: flex; gap: 28px; font-family: var(--f-display); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(240,244,250,0.72); }
+    .bar nav b { color: #fff; font-weight: 600; }
+
+    .copy { position: absolute; left: 48px; bottom: 48px; z-index: 3; max-width: 780px; color: #fff; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(234, 129, 179, 0.22); border: 1px solid rgba(244, 184, 213, 0.65);
+      backdrop-filter: blur(12px);
+      font-family: var(--f-display); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: #FFD9EC; margin-bottom: 18px;
+    }
+    .h1 {
+      font-size: clamp(42px, 5.4vw, 84px); font-weight: 600; line-height: 1.06; letter-spacing: -.02em;
+      background: linear-gradient(180deg, #FFFFFF 30%, #DCE4F0 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(10, 8, 16, 0.45));
+    }
+    .tg { margin-top: 14px; font-family: var(--f-display); font-size: clamp(16px, 1.35vw, 21px); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #DCE4F0; }
+    .tg em { font-style: italic; font-weight: 600; transition: color .25s; }
+    .cta { margin-top: 30px; display: flex; gap: 14px; align-items: center; }
+    .b1 {
+      display: inline-flex; align-items: center; height: 52px; padding: 0 28px;
+      border-radius: 26px 26px 26px 4px; font-size: 15px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28); transition: all .25s;
+    }
+    .b2 {
+      display: inline-flex; align-items: center; height: 52px; padding: 0 26px;
+      border-radius: 26px 26px 26px 4px; font-size: 15px; font-weight: 500;
+      background: linear-gradient(135deg, rgba(244,247,252,0.22), rgba(212,220,229,0.10));
+      backdrop-filter: blur(16px); border: 1.5px solid rgba(244,247,252,0.68); color: #fff;
+    }
+
+    .card {
+      position: absolute; right: 48px; bottom: 48px; z-index: 3; width: 256px; padding: 20px 22px; border-radius: 20px;
+      background: linear-gradient(145deg, rgba(242,246,252,0.20), rgba(234,129,179,0.16));
+      backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1.5px solid rgba(244,247,252,0.58); color: #fff; transition: all .25s;
+    }
+    .card .k { font-family: var(--f-display); font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #E2E9F4; }
+    .card .n { font-family: var(--f-display); font-size: 62px; font-weight: 600; line-height: 1; margin-top: 10px; transition: color .25s; }
+    .card .d { margin-top: 10px; font-size: 13px; color: rgba(255,255,255,0.86); line-height: 1.55; }
+    .card .line { margin-top: 14px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.22); overflow: hidden; }
+    .card .line span { display: block; height: 100%; width: 72%; transition: background .25s; }
+
+    .live-note {
+      margin-top: 16px; padding: 20px 24px; border-radius: 18px; background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(13,12,16,0.08);
+      display: grid; grid-template-columns: 1.2fr 1.6fr 1fr; gap: 24px; align-items: center;
+    }
+    .live-note strong { font-size: 16px; display: block; }
+    .live-note p { font-size: 13.5px; color: #524E5C; line-height: 1.65; }
+    .live-chips { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    .lchip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; border-radius: 999px; background: #F4F6FA; border: 1px solid rgba(13,12,16,0.08); font-size: 12px; font-family: var(--f-display); }
+    .lchip i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); }
+
+    /* Wall of All 8 Cards Side by Side */
+    .wall-sec { padding: 52px 0 80px; }
+    .wall-hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; }
+    .wall-hd h2 { font-size: 22px; font-weight: 600; }
+    .wall-hd span { font-size: 13.5px; color: #5B5766; }
+    .wall-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .wcard {
+      border-radius: 20px; overflow: hidden; background: #fff; border: 1.5px solid rgba(13,12,16,0.08);
+      cursor: pointer; transition: transform .22s, box-shadow .22s, border-color .22s;
+    }
+    .wcard:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(13,12,16,0.1); }
+    .wcard.is-active { border-color: #0D0C10; }
+    .wshot {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      background: url('./assets/site-original/still-dusk-original.png') center 28%/cover no-repeat;
+    }
+    .wshot::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(14,12,18,0.72), rgba(14,12,18,0.22)); }
+    .wshot::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 70% at 100% 100%, rgba(234,129,179,0.42), transparent 70%); mix-blend-mode: screen; }
+    .wshot-in { position: relative; z-index: 2; height: 100%; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+    .wshot-top { display: flex; justify-content: space-between; align-items: center; }
+    .wshot-top img { height: 13px; }
+    .wshot-num { font-family: var(--f-display); font-size: 26px; font-weight: 700; line-height: 1; }
+    .wshot-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+    .wshot-t { font-size: 16px; font-weight: 600; line-height: 1.2; }
+    .wshot-btn { padding: 5px 11px; border-radius: 14px 14px 14px 3px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .wbody { padding: 14px 16px 16px; }
+    .wbody strong { display: block; font-size: 14.5px; font-weight: 600; }
+    .wbody span { display: block; font-size: 12px; color: #64606E; margin-top: 4px; line-height: 1.5; }
+
+    @media (max-width: 1100px) { .picker-bar, .wall-grid { grid-template-columns: repeat(2, 1fr); } .live-note { grid-template-columns: 1fr; } .live-chips { justify-content: flex-start; } }
+    @media (max-width: 720px) { .wrap { padding: 0 20px; } .picker-bar, .wall-grid { grid-template-columns: 1fr; } .card, .bar nav { display: none; } .copy { left: 22px; right: 22px; bottom: 26px; } }
+  </style>
+</head>
+<body>
+
+  <section class="top-hd">
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <div class="eb">miraduo · 8 Palettes（冷银 50% + 玫瑰粉 35% + 第 3 撞色 15%）</div>
+          <h1>粉 + 银 + 第 3 色 · 8 套实景方案</h1>
+          <p class="sub">吸收 Ben Design《12组最舒服的撞色》与 Justin《高级感 VibeCoding 网站》配色心法：全部锁死「冷钛银 + 玫瑰粉」为主角，点击下方任意一组卡片即可在真人视频大屏里秒切对比。</p>
+        </div>
+        <div class="vid-switch" id="vid-switch">
+          <button class="vid-btn is-active" data-vid="./assets/site-original/film-03-original.mp4">视频 1：室内暖调</button>
+          <button class="vid-btn" data-vid="./assets/site-original/film-city-original.mp4">视频 2：街头日光</button>
+          <button class="vid-btn" data-vid="./assets/site-original/film-dusk-original.mp4">视频 3：暮色氛围</button>
+        </div>
+      </div>
+
+      <!-- 8 Interactive Picker Cards -->
+      <div class="picker-bar" id="picker-bar"></div>
+    </div>
+  </section>
+
+  <!-- Live Big Hero Preview -->
+  <section style="padding-top:26px;">
+    <div class="wrap">
+      <div class="stage" id="live-stage">
+        <video id="live-video" autoplay muted loop playsinline src="./assets/site-original/film-03-original.mp4"></video>
+        <div class="scrim"></div>
+        <div class="fluted"></div>
+        <div class="ps-glow"></div>
+        <header class="bar"><img src="./assets/official/wordmark-white.svg" alt="miraduo" /><nav><b>About</b><span>Services</span><span>Works</span><span>Identity</span></nav></header>
+        <div class="copy">
+          <div class="eyebrow">miraduo · Pink × Silver</div>
+          <h2 class="h1">为视觉内容而焦虑？</h2>
+          <p class="tg">Make content that <em id="live-pays">pays</em></p>
+          <div class="cta"><a class="b1" id="live-b1">从分镜开始 →</a><a class="b2">查看作品 ↗</a></div>
+        </div>
+        <aside class="card" id="live-card">
+          <div class="k" id="live-ck">Monetize</div>
+          <div class="n" id="live-cn">07</div>
+          <div class="d" id="live-cd">大变现业务，一条链路交付</div>
+          <div class="line" id="live-cl"><span id="live-cfill"></span></div>
+        </aside>
+      </div>
+
+      <div class="live-note">
+        <div>
+          <strong id="note-title">01 · 孔雀绿撞粉银</strong>
+          <p id="note-src" style="margin-top:4px;font-size:12.5px;color:#8A8594;">灵感来源：Ben Design 第 3 组（樱花粉 + 孔雀绿）</p>
+        </div>
+        <p id="note-desc">偏青冷调的孔雀绿与玫瑰粉天然互补，既能瞬间压住甜腻、拉出高辨识焦点，又久看不刺眼。</p>
+        <div class="live-chips" id="note-chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side-by-side Wall of All 8 -->
+  <section class="wall-sec">
+    <div class="wrap">
+      <div class="wall-hd">
+        <h2>全部 8 套同屏总览（点击任意一张可放大到上方视频实景）</h2>
+        <span>冷银 #D4DCE5 + 玫瑰粉 #EA81B3 恒定，仅替换第 3 撞色</span>
+      </div>
+      <div class="wall-grid" id="wall-grid"></div>
+    </div>
+  </section>
+
+  <script>
+    const PALETTES = [
+      {
+        id: '01', name: '孔雀绿', full: '01 · 冷银 + 玫瑰粉 + 孔雀绿',
+        hex: '#00A88A', textHex: '#2BF2C8', btnBg: '#00A88A', btnInk: '#FFFFFF',
+        src: 'Ben Design 第 3 组（樱花粉 + 孔雀绿）',
+        desc: '偏青冷调的孔雀绿是粉色最舒服的天然互补色，能瞬间压住甜腻、拉出极高辨识焦点，高级耐看且不刺眼。'
+      },
+      {
+        id: '02', name: '青柚绿', full: '02 · 冷银 + 玫瑰粉 + 青柚绿',
+        hex: '#CBFF8F', textHex: '#CBFF8F', btnBg: '#CBFF8F', btnInk: '#0D0C10',
+        src: 'Ben Design 第 5 组（青柚绿 + 棉花糖粉）',
+        desc: '比荧光酸绿更清透轻盈，既有小红书/抖音的强抓眼力，又因为明度柔和而显得元气、清爽、不刺眼。'
+      },
+      {
+        id: '03', name: '梅子酒紫', full: '03 · 冷银 + 玫瑰粉 + 梅子酒紫',
+        hex: '#6D2348', textHex: '#F79BC8', btnBg: '#6D2348', btnInk: '#FFFFFF', btnBorder: '1.5px solid rgba(244,184,213,0.65)',
+        src: 'Ben Design 第 10 组（梅子紫 + 燕麦灰）',
+        desc: '用低明度深醇酒紫代替纯黑压阵，与玫瑰粉同源、与冷银形成奢华明暗对比，极具高定美妆与时尚质感。'
+      },
+      {
+        id: '04', name: '深海军蓝', full: '04 · 冷银 + 玫瑰粉 + 深海军蓝',
+        hex: '#072D56', textHex: '#8CCBFF', btnBg: '#072D56', btnInk: '#FFFFFF', btnBorder: '1.5px solid rgba(140,203,255,0.65)',
+        src: 'Justin 第 5 组 Northglass（应用型 AI 官网）',
+        desc: '顶级 AI 科技机构范式：冷银 + 深海军蓝定冷静专业骨架，玫瑰粉做微光点睛，科技可信度最高。'
+      },
+      {
+        id: '05', name: '太阳辉金', full: '05 · 冷银 + 玫瑰粉 + 太阳辉金',
+        hex: '#FEDF47', textHex: '#FEDF47', btnBg: '#FEDF47', btnInk: '#0D0C10',
+        src: 'Justin 第 1/2 组（Alder House 辉金 & TACK 太阳黄）',
+        desc: '在冷银与玫瑰粉中注入一抹温暖辉金，瞬间带出轻奢度假与商业变现的高能量视觉锚点。'
+      },
+      {
+        id: '06', name: '复古翡翠绿', full: '06 · 冷银 + 玫瑰粉 + 复古翡翠绿',
+        hex: '#057E5A', textHex: '#5CE6B8', btnBg: '#057E5A', btnInk: '#FFFFFF', btnBorder: '1.5px solid rgba(92,230,184,0.55)',
+        src: 'Ben Design 第 8 组 + Justin 第 3 组深青绿',
+        desc: '比孔雀绿更深沉复古，像奢侈品丝绒盒与独立咖啡厂牌的撞色，稳重且极有记忆点。'
+      },
+      {
+        id: '07', name: '冰川天蓝', full: '07 · 冷银 + 玫瑰粉 + 冰川天蓝',
+        hex: '#0093C8', textHex: '#90D7FE', btnBg: '#0093C8', btnInk: '#FFFFFF',
+        src: 'Ben Design 第 6 组冰川蓝 + Justin 第 4 组 FORM/FIELD',
+        desc: '清透冰蓝与冷银无缝衔接，搭配玫瑰粉光晕清爽通透，最适合现代 AI SaaS 与年轻潮流感。'
+      },
+      {
+        id: '08', name: '曜石极黑', full: '08 · 冷银 + 玫瑰粉 + 曜石极黑',
+        hex: '#0D0C10', textHex: '#F4A2CA', btnBg: '#0D0C10', btnInk: '#FFFFFF', btnBorder: '1.5px solid #DCE4F0',
+        lightCard: true,
+        src: 'Miu Miu / YG 极简高定范式',
+        desc: '100% 纯粹粉银不加第三种彩色，用极净曜石黑做按钮、大字与压阵锚点，最耐看不过时。'
+      }
+    ];
+
+    const pickerBar = document.getElementById('picker-bar');
+    const wallGrid = document.getElementById('wall-grid');
+    const livePays = document.getElementById('live-pays');
+    const liveB1 = document.getElementById('live-b1');
+    const liveCard = document.getElementById('live-card');
+    const liveCk = document.getElementById('live-ck');
+    const liveCn = document.getElementById('live-cn');
+    const liveCd = document.getElementById('live-cd');
+    const liveCl = document.getElementById('live-cl');
+    const liveCfill = document.getElementById('live-cfill');
+    const noteTitle = document.getElementById('note-title');
+    const noteSrc = document.getElementById('note-src');
+    const noteDesc = document.getElementById('note-desc');
+    const noteChips = document.getElementById('note-chips');
+
+    function renderUI() {
+      pickerBar.innerHTML = PALETTES.map((p, i) => `
+        <button class="pk ${i === 0 ? 'is-active' : ''}" data-idx="${i}">
+          <div class="pk-top"><span class="pk-no">${p.id}</span><span class="pk-hex">${p.hex}</span></div>
+          <div class="pk-name">粉 + 银 + ${p.name}</div>
+          <div class="pk-bar">
+            <span style="flex:50;background:linear-gradient(90deg,#F4F7FB,#C4CEDD);"></span>
+            <span style="flex:35;background:#EA81B3;"></span>
+            <span style="flex:15;background:${p.hex};"></span>
+          </div>
+        </button>
+      `).join('');
+
+      wallGrid.innerHTML = PALETTES.map((p, i) => `
+        <article class="wcard ${i === 0 ? 'is-active' : ''}" data-idx="${i}">
+          <div class="wshot">
+            <div class="wshot-in">
+              <div class="wshot-top">
+                <img src="./assets/official/wordmark-white.svg" alt="miraduo" />
+                <span class="wshot-num" style="color:${p.textHex};">07</span>
+              </div>
+              <div class="wshot-bot">
+                <div class="wshot-t">为视觉内容<br />而焦虑？</div>
+                <span class="wshot-btn" style="background:${p.btnBg};color:${p.btnInk};${p.btnBorder ? 'border:' + p.btnBorder : ''}">立即开始 →</span>
+              </div>
+            </div>
+          </div>
+          <div class="wbody">
+            <strong>${p.id} · ${p.name}（${p.hex}）</strong>
+            <span>${p.src}</span>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-idx]').forEach(el => {
+        el.addEventListener('click', () => {
+          selectPalette(Number(el.dataset.idx));
+          if (el.classList.contains('wcard')) {
+            document.getElementById('live-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+    }
+
+    function selectPalette(idx) {
+      const p = PALETTES[idx];
+      document.querySelectorAll('[data-idx]').forEach(el => el.classList.toggle('is-active', Number(el.dataset.idx) === idx));
+
+      livePays.style.color = p.textHex;
+      liveB1.style.background = p.btnBg;
+      liveB1.style.color = p.btnInk;
+      liveB1.style.border = p.btnBorder || 'none';
+
+      if (p.lightCard) {
+        liveCard.style.background = 'linear-gradient(145deg, rgba(246,249,255,0.90), rgba(246,214,230,0.84))';
+        liveCard.style.color = '#0D0C10';
+        liveCk.style.color = '#5A5666';
+        liveCn.style.color = '#0D0C10';
+        liveCd.style.color = '#36323F';
+        liveCl.style.background = 'rgba(13,12,16,0.14)';
+        liveCfill.style.background = '#0D0C10';
+      } else {
+        liveCard.style.background = 'linear-gradient(145deg, rgba(242,246,252,0.20), rgba(234,129,179,0.16))';
+        liveCard.style.color = '#FFFFFF';
+        liveCk.style.color = '#E2E9F4';
+        liveCn.style.color = p.textHex;
+        liveCd.style.color = 'rgba(255,255,255,0.86)';
+        liveCl.style.background = 'rgba(255,255,255,0.22)';
+        liveCfill.style.background = p.textHex;
+      }
+
+      noteTitle.textContent = p.full;
+      noteSrc.textContent = '灵感来源：' + p.src;
+      noteDesc.textContent = p.desc;
+      noteChips.innerHTML = `
+        <span class="lchip"><i style="background:linear-gradient(135deg,#FFFFFF,#C4CEDD);"></i>冷银 #D4DCE5</span>
+        <span class="lchip"><i style="background:#EA81B3;"></i>玫瑰粉 #EA81B3</span>
+        <span class="lchip"><i style="background:${p.hex};"></i>${p.name} ${p.hex}</span>
+      `;
+    }
+
+    // Video switcher
+    const liveVideo = document.getElementById('live-video');
+    document.querySelectorAll('[data-vid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-vid]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        liveVideo.src = btn.dataset.vid;
+        liveVideo.play().catch(() => {});
+      });
+    });
+
+    renderUI();
+    selectPalette(0);
+  </script>
+</body>
+</html>
